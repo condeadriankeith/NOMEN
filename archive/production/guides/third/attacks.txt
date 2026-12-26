@@ -1,0 +1,31 @@
+Smudge|Dry brush~Swipe a short arc. A target near the tip takes the strongest hit. Basic strokes never overwrite wet paint.
+Tess|Straight pin~Fire a thin pin at one rival. A buttoned target takes a second prick. Basic pins cannot anchor a seam.
+Paige|Marginalia~Fire an ink drop. If it lands in a blot, the drop splashes once. Basic hits leave the story unchanged.
+Penny|Loose change~Throw a quick coin that comes straight back. Catch it by crossing its path. It uses no storage slot.
+Fen|Pat down~Alternate short mitten hits. A basic hit preserves the current skill pair without adding to it.
+Hocus|Calling card~Flick a card at short range. The rear bonus checks which way the rival faces at the moment of impact.
+Snooze|Soft shoe~Kick at close range. An attack keeps the pillow full but will wake a sleeping foe.
+Oriel|Wingtip~Cut at close range. The first strike after a leap reaches both sides of the target.
+Vitra|Lamp ray~Fire a long, thin shot. Aim through either pane for a wider split. Both rays cannot hit the same target.
+Gill|Glass bead~Launch a bead from the bowl. A bead hitting a target on the orbit line counts as one bubble contact.
+Sola|Daybreak~Throw a small disc at mid range. A heated disc passes through the first enemy and spends the stored heat.
+Orris|Ember~Lob a warm cinder. Hit a misted rival to recover a little health without adding heat.
+Sizzle|Pan tap~Strike at close range. Each hit lights a stove window, including hits on jungle monsters.
+Panna|Sample spoon~Flick a small scoop at one enemy. It splashes around a slowed target without adding a puddle.
+Moss|Pebble~Tap the ground for a short stone shot. Attacking without moving lets the bark keep growing.
+Nana Nix|Bobbin~Throw a ball of yarn. Hit a pinned target for extra damage. Basic attacks add no frost stitches.
+Skim|Fin cut~Send a short cutting wave off the board. A hit during a bank carries the cut around the turn.
+Jolt|Draw~Loose a single long-range arrow. Walk between releases. A charged hit places a pin even on a monster.
+April|Drizzle~Shoot one bead from the tip. A loaded drop slows on this attack or the next jet or fan, whichever fires first.
+Ducky|Kick out~Kick in front of you. Hit a rival next to a shielded ally to slow that rival briefly.
+Rivet|Ball drop~Strike in front of you with a short chain. The ball lands a beat after your arm stops. Keep moving.
+Pip & Gulp|Loose screw~Pop a small bolt at medium range. Close-range hits push loose grit toward the mouth.
+Iris|Proof print~Flick a photo at one foe. A hit on a revealed enemy gains damage and leaves the saved spot intact.
+Slice|Pizza cutter~Roll the blade through a short arc. Use the charged first hit before spending time in a prolonged fight.
+Check|Point~Thrust one tile ahead. Attack while escort armor is active to extend the thrust by half a tile.
+Rally|Forehand~Hit a direct shot without a rebound. After a catch, choose this fast shot or a stronger serve.
+Mara|Hilt strike~Strike a nearby foe with the hilt. Leave one shard just beyond them on your attack line.
+Corvin|Quill~Cut at close range. From concealment, this can apply the seal without spending the curved throw.
+Skip|Test signal~Shoot a short scan burst. A powered hit adds a second pulse. Only the first shot after a dash is recorded.
+Toll|Clapper~Launch one teardrop. A moving attack preserves stride count. Attacks alone never produce a chime.
+Nell|Ticket punch~Flick a ticket at medium range. A mark makes this hit stronger. Attacks do not advance the bell count.

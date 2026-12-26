@@ -1,0 +1,22 @@
+poster=os.getenv('FOR_POSTER')=='yes'
+add_page(2,'The illustrated roster')
+label(31,65,'ELSEFALL','T',54,ink)
+label(690,39,'THE HEROES OF ORRA','M',12,rust,'right')
+label(690,63,'SELECT A HERO    /    31 PROFILES','M',11.5,soft,'right')
+line(32,83,688,83,'#D8CCBD')
+for i,(nm,cap,sw,info) in enumerate(roster):
+ a,b=divmod(i,8);x=25+b*84;y=101+a*211
+ frame(i,x+1,y,82,154,.70)
+ label(x+42,y+170,nm,'B',13.2 if len(nm)<10 else 12,ink,'center',84)
+ label(x+42,y+187,roles[nm].upper(),'M',9.6,'#'+sw.split()[0],'center')
+ if kits[i][1][0]=='1':star(x+10,y+9,5.5,'#B2342F')
+ link(x,y,84,195,13+2*i)
+ if b==0 and a>0:line(32,y-13,688,y-13,'#E8E3DD')
+dial(654,795,27,rust)
+label(654,849,'ASTER' if poster else 'INDEX','M',11.4,rust,'center')
+label(654,875,'03:17' if poster else '03','T',18,ink,'center')
+link(607,733,88,191,3)
+line(31,948,688,948,'#C5BAAE')
+star(39,972,5.5,rust);label(53,976,'EASY TO START','M',11.5,rust)
+label(688,976,'DIFFICULTY GUIDE   11    /    12','M',11.5,soft,'right')
+link(450,950,240,42,11);c.showPage()

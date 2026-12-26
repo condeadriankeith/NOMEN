@@ -1,1 +1,32 @@
 # NOMEN
+
+A three-lane 5v5 fantasy MOBA prototype set in Orra. Play one hero with four AI allies against five AI opponents.
+
+## Run locally
+
+From this directory, start a static server with Python 3.
+
+```sh
+python -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [the game](http://127.0.0.1:8080/). The browser build includes all runtime assets. See [controls and testing](README.txt) for keyboard and touchscreen instructions.
+
+## Restore large assets
+
+Run `python restore.py` once after cloning. It joins numbered parts for the Blender scene, its render and larger build archives and verifies their SHA-256 digests. The web game runs directly without this step.
+
+## Project files
+
+- [Browser game](dist/) with source modules, art, local fonts and audio.
+- [Illustrated roster](art/NOMEN_Roster.jpg) with 31 playable heroes and 32 concept entries. The Fourfold share one selection.
+- [Blender scene](models/) and [render](art/) of the 31 playable heroes. The scene contains posed geometry. Animation runs in the browser.
+- [Model generation](atelier/), [tests](test/), and [map tools](tools/).
+- [Worldbuilding v0.3](docs/worldbuilding/) and [illustrated guides](docs/guides/). Elsefall was the working title. Older documents may describe superseded lore.
+- [Full illustration sheets](art/illustrations/), [visual reviews](art/review/), [reference images](art/references/) and [original music master](audio/).
+- [Archive](archive/) with earlier builds, design versions and production scripts. Historical scripts may need paths or dependencies from their original environment.
+- [Checksums](SHA256SUMS) for this import.
+
+Reference images are for visual research. Their respective creators retain their rights. No license to reuse third-party assets is granted by this repository.
+
+![NOMEN roster](art/NOMEN_Roster.jpg)

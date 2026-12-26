@@ -1,0 +1,118 @@
+#landing{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#020d20c9,transparent 61%),linear-gradient(#031022b0,transparent 22%,transparent 73%,#040c20a3),url(art/hero/Smudge.webp) center 24%/cover}
+#landing:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 52%,#061326ad,transparent 37%);pointer-events:none}
+#menu>header{z-index:5}
+.home #theatre,.home #profile,.home footer,.home #tools,.home #scene,.preview #landing{display:none}
+.home #spark{z-index:0}
+#intro{position:absolute;left:var(--pad);width:40%;text-align:center;top:53%;transform:translateY(-50%);text-shadow:0 3px 18px #030917}
+#intro>*{animation:unveil .8s both}
+@keyframes unveil{0%{opacity:0;translate:0 16px}100%{opacity:1;translate:0}}
+#intro small{display:flex;gap:1.2em;align-items:center;justify-content:center;letter-spacing:.29em;font-size:clamp(10px,1vw,20px)}
+#intro small i{width:.58em;height:.58em;background:var(--gold);transform:rotate(45deg)}
+#intro h1{text-transform:uppercase;font-size:min(7.45vw,15vh);line-height:1.2;letter-spacing:-.054em;background:linear-gradient(#fffdea 35%,#ffdea1 68%,#db9e50);background-clip:text;color:transparent;filter:drop-shadow(0 4px 3px #2511048a);text-shadow:none}
+.orn{display:flex;align-items:center;justify-content:center;margin:0 auto 2vh;width:85%;gap:.5vw}
+.orn:before,.orn:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#f6d391)}.orn:after{transform:scaleX(-1)}
+.orn img{width:clamp(24px,2.35vw,56px);animation:twirl 24s linear infinite}@keyframes twirl{to{transform:rotate(360deg)}}
+#intro h2{font-size:clamp(26px,min(3vw,5.4vh),58px);font-weight:700;letter-spacing:-.03em}
+#intro p{font:italic clamp(14px,1.35vw,24px) Lora;color:#fff7e6;margin:.65em 0 2.4em}
+#intro #playNow{margin:auto;width:min(74%,410px);font-size:clamp(15px,1.26vw,25px);height:clamp(56px,8vh,94px);animation-delay:.14s;overflow:hidden}
+.gold:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#fff9 51%,transparent 62%);animation:shine 5s infinite}
+@keyframes shine{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+#learn,#bio{font-size:clamp(13px,1.05vw,20px);display:flex;gap:.68em;align-items:center;margin:1.6em auto 0;color:#ffe6af;text-shadow:0 1px 6px black;font-weight:700}
+#feature{position:absolute;right:var(--pad);bottom:7%;text-align:right;display:flex;align-items:center;gap:18px;text-shadow:0 2px 10px #050c17}
+#feature h3{font-size:clamp(24px,2.6vw,48px)}#feature button{font-size:23px}
+#bio{margin:2em 0 0;border-bottom:1px solid #f6d39175;padding-bottom:5px}
+.preview #battle:after,.preview #battle:before{display:none}.preview #battle{color:inherit}.preview #gallery{color:var(--gold);box-shadow:0 1px var(--gold)}
+#tools{display:flex;gap:10px;position:absolute;right:var(--pad);top:14dvh;align-items:center}
+#switch{display:flex;background:#031323df;border:1px solid #d6ae6f87;border-radius:30px;padding:3px}
+#switch button{border-radius:20px;font-size:clamp(12px,1vw,16px);font-weight:700;padding:.6em 1.25em;color:#ffefce}
+#switch [aria-pressed=true]{background:linear-gradient(115deg,#ffe8b2,#e6bc79);color:#14182d}
+#theatre{position:absolute;inset:0;z-index:-1;display:none;overflow:hidden}
+.live #theatre{display:block;background:radial-gradient(ellipse at 65% 50%,#346282,transparent 50%),#051428}
+.live #scene{display:none}
+#theatre:before{content:'';position:absolute;inset:-4%;background:linear-gradient(90deg,#041024 3%,#07172ad9 30%,#10163735 67%,#051329aa),linear-gradient(#031220bd,transparent 47%,#061428 86%),url(art/station.webp) center/cover;filter:blur(5px);animation:drift 19s ease-in-out alternate infinite}
+@keyframes drift{to{transform:scale(1.08) translateX(-2%)}}
+#theatre canvas{position:absolute;left:35%;top:10%;width:61%;height:70%;touch-action:none;cursor:grab}
+#theatre small{position:absolute;width:61%;left:35%;bottom:21.5%;text-align:center;font-size:clamp(10px,.75vw,13px);pointer-events:none;color:#ffeac6}
+#lineup{display:flex;overflow-x:auto;overscroll-behavior-x:contain;padding:9px 0 12px;scrollbar-width:thin;scrollbar-color:#d0b07b50 transparent;scroll-snap-type:x proximity}
+#lineup .pick{flex:none;width:calc((100% - 9 * clamp(5px,.75vw,13px))/10);scroll-snap-align:start}
+footer{bottom:3.5dvh}.rail{margin-bottom:.5dvh}#begin{padding-bottom:14px}#profile{top:44%}
+#profile h1{font-size:min(7vw,10vh)}#profile h1.long{font-size:min(5.4vw,8vh)}
+#profile p{margin:2vh 0 3vh}#profile .skills{--size:min(5.3vw,7.2vh)}
+@media(orientation:landscape) and (max-height:650px){
+#intro p{margin:.4em 0 1.25em;font-size:3.5vh}#intro h2{font-size:6vh}#intro #playNow{min-height:0;height:12vh;font-size:3.15vh}
+#learn,#bio{font-size:3.1vh;margin-top:1.1em}.orn{margin-bottom:1vh}.orn img{width:5vh}
+#tools{top:15vh}#switch button{font-size:2.8vh;padding:.45em .9em}
+#theatre small{display:none}#theatre canvas{left:37%;width:60%;top:10%;height:68%}
+footer{bottom:1dvh}#profile{top:43%;width:41vw}#profile p{font-size:3vh;margin:1vh 0 1.65vh}#profile .skills{--size:8.5vh}#profile h1{font-size:10vh}
+#lineup{padding:6px 0 8px}#begin{padding-bottom:9px}#profile .subtitle{font-size:4vh}
+}
+@media(max-aspect-ratio:1/1){
+#menu nav button#gallery{display:block}#brand{font-size:4vw}
+#landing{background:linear-gradient(0deg,#021325 7%,#061325ca 36%,transparent 65%,#03112396),url(art/hero/Smudge.webp) 73% top/auto 78% no-repeat,#021325}
+#intro{top:auto;bottom:max(5vh,env(safe-area-inset-bottom));transform:none;width:90%;left:5%}
+#intro h1{font-size:16.2vw}.orn{margin-bottom:1vh}#intro p{margin-bottom:1.65em}
+#feature{top:15%;right:auto;left:5%;bottom:auto;text-align:left;gap:6px;flex-direction:row-reverse}#feature small{display:none}#feature h3{font-size:18px}
+#tools{top:calc(72px + env(safe-area-inset-top));right:5%}
+#theatre canvas{left:0;width:100%;top:10%;height:43%;}#theatre small{display:none}
+#profile{bottom:27vh;top:auto;width:90%}#profile p{display:none}#profile h1,#profile h1.long{font-size:min(11vw,6vh)}#profile .skills{--size:min(12vw,6vh);margin-top:1.5vh}
+#bio{position:absolute;right:0;bottom:0;font-size:12px}
+#lineup .pick{width:16%;height:6.7vh}#lineup{gap:2vw;padding-bottom:5px}footer{bottom:calc(1vh + env(safe-area-inset-bottom));gap:.8vh}#begin{padding-bottom:0}#profile .subtitle{font-size:2.15vh}
+@media(max-height:750px){#profile{bottom:28vh}#theatre canvas{top:12%;height:39%}#menu header{height:53px}#tools{top:57px}#profile .tag,.rail{font-size:10px}#switch button{font-size:10px}}
+}
+@media(max-width:370px) and (orientation:portrait){#menu nav button#guide{display:none}#profile .skills{--size:10vw}#bio{font-size:10px}}
+@media(orientation:landscape){#landing{background-position:center 7%}#theatre small{bottom:19.6%}}
+@media(orientation:landscape) and (max-aspect-ratio: 5/4){#intro{width:44%}#intro h1{font-size:8vw}}
+@media(orientation:landscape) and (min-aspect-ratio: 2/1){#lineup .pick{width:min(9%,12dvh)}}
+
+/* NOMEN | The illustrated archive */
+#landing{background-image:linear-gradient(90deg,#020d20e6,transparent 64%),linear-gradient(#031022c9,transparent 30%,transparent 67%,#030b1cee),var(--splash);background-position:center,center,center 12%;background-size:cover}
+#intro{top:49%}
+#intro h1{font-size:min(9.3vw,16vh);letter-spacing:-.045em}
+#homeLinks,#spotbar,#expand{display:flex;align-items:center;justify-content:center}
+#homeLinks{gap:1.4em;margin-top:2.8vh}
+#homeLinks button{font-weight:700;font-size:clamp(13px,1.12vw,18px);color:#ffe6af;margin:0}
+#expand:before{content:'';width:.48em;height:.48em;background:#88e7ee;transform:rotate(45deg);margin-right:.8em;box-shadow:0 0 10px #58faff}
+#spotbar{position:absolute;bottom:5%;right:var(--pad);gap:.6vw}
+#spotbar button{width:min(4.1vw,7vh);border-radius:50%;border:1px solid #efd7a378;padding:2px;filter:brightness(.84);background:#0a182a}
+#spotbar img{display:block;aspect-ratio:1;width:100%;border-radius:50%;object-fit:cover}
+#spotbar button[aria-pressed=true],#spotbar button:hover{transform:translateY(-5px);border-color:#ffdf90;filter:none;box-shadow:0 0 14px #ffdb9580}
+#feature{bottom:15%}
+.tabs{flex-wrap:wrap}
+.artboard{background:white;display:grid;place-items:center}
+.artboard img{height:min(52dvh,680px);max-width:100%;object-fit:contain}
+.artlabel{text-align:center;padding-top:14px}
+.artlabel h3{margin:.15em 0 0}
+#tools{gap:6px}
+@media(max-aspect-ratio:1/1){
+#landing{background-image:linear-gradient(0deg,#021325 12%,#061325dc 39%,transparent 66%,#03112396),var(--splash);background-position:center,72% top;background-size:cover,auto 73%}
+#intro{top:auto;bottom:max(3vh,env(safe-area-inset-bottom))}
+#intro h1{font-size:min(18vw,10vh)}
+#feature{top:13%;bottom:auto}
+#spotbar{bottom:49%;width:92%;right:4%;gap:.65vw}
+#spotbar button{width:min(8.5vw,5.7vh)}
+#intro p{margin-bottom:1.7vh}
+#intro #playNow{height:6.9vh;min-height:40px}
+#homeLinks{margin-top:1.8vh}
+#intro h2{font-size:min(6vw,3.6vh)}
+#intro small{font-size:min(2.3vw,1.3vh)}
+.orn img{width:3vh}
+#buttons{gap:4px}
+.cards span{font-size:13px;padding:8px 1px}
+#tools{top:calc(68px + env(safe-area-inset-top))}
+#theatre canvas{top:12%;height:40%}
+#switch button{padding:.52em .8em}
+}
+@media(orientation:landscape) and (max-height:650px){
+#feature{bottom:17%;gap:8px}
+#feature h3{font-size:4.8vh}
+#feature small{font-size:2.8vh}
+#homeLinks button{font-size:3vh}
+#intro{top:54%}
+#intro h1{font-size:14vh}
+#tools{top:14vh}
+#spotbar button{width:min(4.3vw,8vh)}
+}
+@media(orientation:landscape) and (min-height:651px){
+#tools{top:calc(11dvh + 5px);right:3vw}
+#theatre canvas{top:15%;height:65%}
+}
