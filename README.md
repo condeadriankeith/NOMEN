@@ -18,6 +18,8 @@ Run `python restore.py` once after cloning. It joins numbered parts for the Blen
 
 ## Project files
 
+- [Smudge V4](models/Smudge/v4/) — rigged Blender study, T-pose, portrait and animation preview. Run `python restore.py` to assemble the Blender file.
+
 - [Browser game](dist/) with source modules, art, local fonts and audio.
 - [Illustrated roster](art/NOMEN_Roster.jpg) with 31 playable heroes and 32 concept entries. The Fourfold share one selection.
 - [Blender scene](models/) and [render](art/) of the 31 playable heroes. The scene contains posed geometry. Animation runs in the browser.
