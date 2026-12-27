@@ -18,6 +18,7 @@ Run `python restore.py` once after cloning. It joins numbered parts for the Blen
 
 ## Project files
 
+- [Smudge V7](models/Smudge/v7/) — revised robe motion, fuller brush and 14-second character preview. [Portrait](models/Smudge/v7/Portrait.jpg) · [Brush detail](models/Smudge/v7/Brush.jpg) · [Movie](models/Smudge/v7/Smudge_v7.mp4)
 - [Smudge V4](models/Smudge/v4/) — rigged Blender study, T-pose, portrait and animation preview. Run `python restore.py` to assemble the Blender file.
 
 - [Browser game](dist/) with source modules, art, local fonts and audio.
