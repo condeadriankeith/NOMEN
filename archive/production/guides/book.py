@@ -9,11 +9,11 @@ BASE=Path('/usr/share/fonts/truetype/artifacts')
 for name,f in [('B','dm-sans/DMSans_700Bold'),('R','dm-sans/DMSans_400Regular'),('L','lora/Lora_400Regular'),('I','lora/Lora_400Regular_Italic'),('T','fraunces/Fraunces_700Bold'),('M','dm-mono/DMMono_400Regular'),('C','barlow-condensed/BarlowCondensed_700Bold')]:
  fm.registerFont(TTFont(name,str(BASE/(f+'.ttf'))))
 W,H=720,1000
-dest='output/pdf/Elsefall_World_and_Hero_Guide.pdf'
+dest='output/pdf/NOMEN_World_and_Hero_Guide.pdf'
 c=canvas.Canvas(dest,pagesize=(W,H),pageCompression=1)
-c.setTitle('ELSEFALL  /  The City at 03:17')
+c.setTitle('NOMEN  /  The City at 03:17')
 c.setSubject('World atlas, character design and gameplay direction for an original 5v5 Roblox MOBA')
-c.setAuthor('ELSEFALL  /  Concept edition')
+c.setAuthor('NOMEN  /  Concept edition')
 ivory='#F7F4EC';ink='#132136'; body='#253955';soft='#51617A';rule='#CBD0CF';night='#0D1A2C';pale='#DBE7EF';muted='#ABC0D3';gold='#F4C574'; blue='#2F4F6B';rust='#A53B28';teal='#006D67';jade='#70E5D3'
 src=['e0be2','1317e','a1be5','39e0b','51237','974e4']
 arts=[str(next(Path('generated_images').glob('exec-'+s+'*.png'))) for s in src]
@@ -72,7 +72,7 @@ def start(num,title,sec='',dark=False):
  rect(0,0,W,H,night if dark else ivory)
  if num==1:return
  star(44,39,7,gold if dark else rust)
- label(60,43,'ELSEFALL', 'B',13,gold if dark else rust)
+ label(60,43,'NOMEN', 'B',13,gold if dark else rust)
  label(148,43,'/   '+sec,'M',11.8,muted if dark else soft)
  label(680,43,'CONTENTS    02', 'M',11.8,muted if dark else soft,'right');link(556,18,132,38,2)
  line(40,57,680,57,'#344962' if dark else rule)
@@ -92,13 +92,13 @@ def dial(x,y,r,col,ticks=60):
  for a,l in [(pi*2*.283-pi*.5,.77),(pi*2*.273-pi*.5,.54)]:
   line(x,y,x+r*l*cos(a),y+r*l*sin(a),col,2)
  star(x,y,r*.22,col);c.restoreState()
-start(1,'ELSEFALL',dark=True)
+start(1,'NOMEN',dark=True)
 for i in range(3):ring(592,281,219+19*i,'#233D55',.8)
 dial(589,273,208,'#29435A')
 for x,y,r in [(109,193,4),(586,75,5),(637,191,6),(636,114,3),(520,190,3),(466,70,3),(549,244,5),(314,208,6),(655,738,5)]:star(x,y,r,gold)
 label(42,53,'ROBLOX    /    5v5 HERO MOBA','M',13,gold)
 label(679,53,'CONCEPT EDITION    01','M',12.5,muted,'right')
-label(37,171,'ELSEFALL','T',104,ivory,maxw=656)
+label(37,171,'NOMEN','T',104,ivory,maxw=656)
 label(44,224,'The city at 03:17','I',33,gold)
 line(0,269,720,269,gold,3)
 photo(4,270)

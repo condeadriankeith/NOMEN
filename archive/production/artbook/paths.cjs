@@ -4,7 +4,7 @@ const paths=[
 ];
 const labels=[['Smudge','Tess','Paige','Penny'],['Vitra','Gill','Sola','Orris'],['Fen','Hocus','Snooze','Oriel'],['Rivet','Pip & Gulp','Iris','Slice'],['Skip','Toll','Nell'],['Sizzle','Panna','Moss','Nana Nix'],['Check','Rally','Mara','Corvin'],['Skim','Jolt','April','Ducky'],['Elian','Roux','Aurelio','Bram'],['Kitt','Neris','Vesper','Caspian','Miri'],['Elo','Axiom','Lune','Vey','Cairn'],['The Fourfold','Opal','Tavu','Senn'],['Umbra','Rivenne','Aven'],['June','Else','Vaunt','Zip'],['Sunday','Fume','Relay','Cielle'],['Fleur','Gouache','Wren']];
 const {createCanvas,loadImage}=require('@napi-rs/canvas');
-const dir='elsefall/dist/art/folio';fs.mkdirSync(dir,{recursive:true});
+const dir='nomen/dist/art/folio';fs.mkdirSync(dir,{recursive:true});
 (async()=>{let outputs=[];
 for(let row=0;row<paths.length;row++){
  const [pat,parts]=paths[row], file='generated_images/'+fs.readdirSync('generated_images').find(s=>s.startsWith('exec-'+pat));

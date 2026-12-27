@@ -1,7 +1,7 @@
 import {createRequire} from 'module'
-import {createActor} from './elsefall/dist/js/actors.js'
-import {createGame} from './elsefall/dist/js/game.js'
-import {raster} from './elsefall/dist/js/raster.js'
+import {createActor} from './nomen/dist/js/actors.js'
+import {createGame} from './nomen/dist/js/game.js'
+import {raster} from './nomen/dist/js/raster.js'
 import fs from 'node:fs'
 const require=createRequire(import.meta.url)
 const {createCanvas}=require('@napi-rs/canvas')

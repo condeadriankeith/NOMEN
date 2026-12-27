@@ -11,9 +11,9 @@ for name,f in [('B','dm-sans/DMSans_700Bold'),('R','dm-sans/DMSans_400Regular'),
 W,H=720,1000
 dest='tmp/pdfs/second/full.pdf'
 c=canvas.Canvas(dest,pagesize=(W,H),pageCompression=1)
-c.setTitle('ELSEFALL II  /  31 Heroes of Orra')
+c.setTitle('NOMEN II  /  31 Heroes of Orra')
 c.setSubject('World atlas, character design and gameplay direction for an original 5v5 Roblox MOBA')
-c.setAuthor('ELSEFALL  /  Character edition')
+c.setAuthor('NOMEN  /  Character edition')
 ivory='#F7F4EC';ink='#132136'; body='#253955';soft='#51617A';rule='#CBD0CF';night='#0D1A2C';pale='#DBE7EF';muted='#ABC0D3';gold='#F4C574'; blue='#2F4F6B';rust='#A53B28';teal='#006D67';jade='#70E5D3'
 def fc(col): c.setFillColor(HexColor(col))
 def sc(col): c.setStrokeColor(HexColor(col))
@@ -65,7 +65,7 @@ def start(num,title,sec='',dark=False):
  rect(0,0,W,H,night if dark else ivory)
  if num==1:return
  star(44,39,7,gold if dark else rust)
- label(60,43,'ELSEFALL', 'B',13,gold if dark else rust)
+ label(60,43,'NOMEN', 'B',13,gold if dark else rust)
  label(148,43,'/   '+sec,'M',11.8,muted if dark else soft)
  label(680,43,'CONTENTS    03', 'M',11.8,muted if dark else soft,'right');link(556,18,132,38,3)
  line(40,57,680,57,'#344962' if dark else rule)
@@ -157,19 +157,19 @@ def add_page(n,t,bg='#FFFFFF'):
  rect(0,0,W,H,bg)
 def footer(n):
  line(34,950,686,950,'#CBC5BA')
- label(34,975,'ELSEFALL    /    ORRA    /    EDITION II','M',11,soft)
+ label(34,975,'NOMEN    /    ORRA    /    EDITION II','M',11,soft)
  label(359,975,'ROSTER  02','M',11,rust,'center');link(286,952,140,44,2)
  label(686,975,'%02d    /    45'%n,'M',11,soft,'right')
 def titleband(n,title):
- star(40,38,7,rust);label(56,42,'ELSEFALL','B',13,ink)
+ star(40,38,7,rust);label(56,42,'NOMEN','B',13,ink)
  label(141,42,'/   '+title,'M',11.4,soft)
  label(686,42,'CONTENTS    03','M',11.4,rust,'right');link(568,11,126,45,3)
  line(34,58,686,58,'#CBC5BA')
-add_page(1,'Elsefall | The character edition')
+add_page(1,'NOMEN | The character edition')
 label(40,51,'ORRA    /    THE CITY AT 03:17','M',12.3,rust)
 label(680,51,'VOLUME II    /    CHARACTER DESIGN','M',12.3,rust,'right')
 line(40,70,680,70,'#D5CBBF')
-label(357,188,'ELSEFALL','T',112,ink,'center',685)
+label(357,188,'NOMEN','T',112,ink,'center',685)
 label(360,240,'The wardrobe of a world in two places','I',23,rust,'center')
 for i,x,w,yy,hh in [(4,15,234,281,460),(29,248,229,284,456),(0,487,218,290,459)]:frame(i,x,yy,w,hh)
 line(40,770,680,770,'#C5BAAE')
@@ -181,7 +181,7 @@ label(679,964,'OPEN THE CAST    >','B',13,rust,'right')
 link(0,0,W,H,2);c.showPage()
 poster=os.getenv('FOR_POSTER')=='yes'
 add_page(2,'The illustrated roster')
-label(31,65,'ELSEFALL','T',54,ink)
+label(31,65,'NOMEN','T',54,ink)
 label(690,39,'THE HEROES OF ORRA','M',12,rust,'right')
 label(690,63,'25 RETURNING     /     06 NEW','M',11.5,soft,'right')
 line(32,83,688,83,'#D8CCBD')

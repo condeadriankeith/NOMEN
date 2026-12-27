@@ -1,6 +1,6 @@
 from pathlib import Path
 t=Path('tmp/pdfs/third')
-p=Path('tmp/pdfs/second/edition.py').read_text().split("add_page(1,'Elsefall")[0]
+p=Path('tmp/pdfs/second/edition.py').read_text().split("add_page(1,'NOMEN")[0]
 p=p.replace('tmp/pdfs/second/full.pdf','tmp/pdfs/third/maptest.pdf').replace("assert num==c.getPageNumber(),num","pass")
 exec(p)
 exec((t/'map.py').read_text())

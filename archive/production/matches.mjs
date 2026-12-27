@@ -1,4 +1,4 @@
-import {createGame,HEROES} from '/workspace/sites/elsefall/dist/js/game.js';
+import {createGame,HEROES} from '/workspace/sites/nomen/dist/js/game.js';
 for(let i=0;i<7;i++){
 const name=['Smudge','April','Vitra','Tess','Toll','Slice','Paige'][i], w=createGame(name,{autoplay:i!==5,seed:i+3});let t=0;
 for(;t<520*25&&!Number.isInteger(w.winner);t++){

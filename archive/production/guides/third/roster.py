@@ -1,6 +1,6 @@
 poster=os.getenv('FOR_POSTER')=='yes'
 add_page(2,'The illustrated roster')
-label(31,65,'ELSEFALL','T',54,ink)
+label(31,65,'NOMEN','T',54,ink)
 label(690,39,'THE HEROES OF ORRA','M',12,rust,'right')
 label(690,63,'SELECT A HERO    /    31 PROFILES','M',11.5,soft,'right')
 line(32,83,688,83,'#D8CCBD')

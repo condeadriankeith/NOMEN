@@ -1,6 +1,6 @@
 from pathlib import Path
 t=Path('../tmp')
-s=(t/'actors_before.js').read_text().replace('// Elsefall | articulated miniatures. Meshes are built once and shared by name.',"// NOMEN | Character assembly and performance.\nimport {embellish} from './costumes.js'")
+s=(t/'actors_before.js').read_text().replace('// NOMEN | articulated miniatures. Meshes are built once and shared by name.',"// NOMEN | Character assembly and performance.\nimport {embellish} from './costumes.js'")
 s=s.replace('const k=max(w,h,d)>.95?16:max(w,h,d)>.43?10:7','const k=detail?max(w,h,d)>.95?24:max(w,h,d)>.32?14:10:max(w,h,d)>.95?16:max(w,h,d)>.43?10:7')
 s=s.replace("function cyl(o,c,x,y,z,b,t,h,n=10,...r){part(","function cyl(o,c,x,y,z,b,t,h,n=10,...r){if(detail&&n>=8)n=max(n,max(t,b)>.81?25:14);part(")
 s=s.replace("'r'+r+','+b,()=>new THREE.TorusGeometry(r,b,5,18)", "'r'+r+','+b+detail,()=>new THREE.TorusGeometry(r,b,detail?8:5,detail?r>1?36:24:18)")

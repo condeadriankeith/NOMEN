@@ -22,10 +22,10 @@ Run `python restore.py` once after cloning. It joins numbered parts for the Blen
 - [Illustrated roster](art/NOMEN_Roster.jpg) with 31 playable heroes and 32 concept entries. The Fourfold share one selection.
 - [Blender scene](models/) and [render](art/) of the 31 playable heroes. The scene contains posed geometry. Animation runs in the browser.
 - [Model generation](atelier/), [tests](test/), and [map tools](tools/).
-- [Worldbuilding v0.3](docs/worldbuilding/) and [illustrated guides](docs/guides/). Elsefall was the working title. Older documents may describe superseded lore.
+- [Worldbuilding v0.3](docs/worldbuilding/) and [illustrated guides](docs/guides/). Older documents may describe superseded lore.
 - [Full illustration sheets](art/illustrations/), [visual reviews](art/review/), [reference images](art/references/) and [original music master](audio/).
 - [Archive](archive/) with earlier builds, design versions and production scripts. Historical scripts may need paths or dependencies from their original environment.
-- [Checksums](SHA256SUMS) for this import.
+- [Checksums](SHA256SUMS) for tracked project files.
 
 Reference images are for visual research. Their respective creators retain their rights. No license to reuse third-party assets is granted by this repository.
 

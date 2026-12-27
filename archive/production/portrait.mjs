@@ -1,6 +1,6 @@
-import {BOOK} from './elsefall/dist/js/codex.js'
-import {createActor} from './elsefall/dist/js/actors.js'
-import {raster} from './elsefall/dist/js/raster.js'
+import {BOOK} from './nomen/dist/js/codex.js'
+import {createActor} from './nomen/dist/js/actors.js'
+import {raster} from './nomen/dist/js/raster.js'
 import fs from 'node:fs'
 const size=190,out=Buffer.alloc(size*size*32*4)
 let i=0

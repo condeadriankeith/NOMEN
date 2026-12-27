@@ -1,4 +1,4 @@
-// Elsefall | articulated miniatures. Meshes are built once and shared by name.
+// NOMEN | articulated miniatures. Meshes are built once and shared by name.
 // The silhouette is composed in a +Z facing bind pose. One draw per animated joint.
 import * as THREE from 'three'
 const {sin,cos,PI,abs,max,min,sqrt}=Math, TAU=2*PI

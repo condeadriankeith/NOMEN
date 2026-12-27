@@ -1,14 +1,14 @@
 import {createRequire} from 'module'
-import {createFlat} from './elsefall/dist/js/flat.js'
-import {createStage} from './elsefall/dist/js/stage.js'
-import {createGame,HEROES} from './elsefall/dist/js/game.js'
-import * as T from './elsefall/node_modules/three/build/three.module.js'
+import {createFlat} from './nomen/dist/js/flat.js'
+import {createStage} from './nomen/dist/js/stage.js'
+import {createGame,HEROES} from './nomen/dist/js/game.js'
+import * as T from './nomen/node_modules/three/build/three.module.js'
 import fs from 'node:fs'
 const require=createRequire(import.meta.url)
 const {createCanvas,Image}=require('@napi-rs/canvas')
 globalThis.document={createElement(){return createCanvas(2,2)}}
 globalThis.Image=Image
-process.chdir('elsefall/dist')
+process.chdir('nomen/dist')
 const w=createGame(),canvas=createCanvas(640,320),contact=createCanvas(6*198,6*170),c=contact.getContext('2d')
 let scene=new T.Scene(),stage=createStage(scene,w)
 let g=0

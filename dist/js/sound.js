@@ -1,8 +1,8 @@
 export const prefs={music:32,sfx:60,on:true,zoom:100,shake:true,numbers:true,mode:'Auto'}
-try{Object.assign(prefs,JSON.parse(localStorage.elsefall||'{}'))}catch{}
+try{Object.assign(prefs,JSON.parse(localStorage.nomen||'{}'))}catch{}
 let ctx,bus,noise,on=false,last=0
 const track=new Audio('art/ride.mp3');track.loop=true;track.preload='none'
-export function apply(){try{localStorage.elsefall=JSON.stringify(prefs)}catch{}track.volume=prefs.music*.0045;if(bus)bus.gain.value=prefs.on?prefs.sfx*.004:0;if(on&&prefs.on&&prefs.music&&!document.hidden)track.play().catch(()=>{});else track.pause()}
+export function apply(){try{localStorage.nomen=JSON.stringify(prefs)}catch{}track.volume=prefs.music*.0045;if(bus)bus.gain.value=prefs.on?prefs.sfx*.004:0;if(on&&prefs.on&&prefs.music&&!document.hidden)track.play().catch(()=>{});else track.pause()}
 document.addEventListener('visibilitychange',apply)
 export function unlock(){
  if(!on){on=true;apply()}

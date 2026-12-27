@@ -1,8 +1,8 @@
 import {createRequire} from "module"
 import fs from "node:fs"
-import {createActor} from "../elsefall/dist/js/actors.js"
-import {raster} from "../elsefall/dist/js/raster.js"
-import {BOOK} from "../elsefall/dist/js/codex.js"
+import {createActor} from "../nomen/dist/js/actors.js"
+import {raster} from "../nomen/dist/js/raster.js"
+import {BOOK} from "../nomen/dist/js/codex.js"
 const {createCanvas}=createRequire(import.meta.url)('@napi-rs/canvas')
 const names=Object.keys(BOOK).sort((a,b)=>BOOK[a].i-BOOK[b].i)
 const from=+process.argv[2]||0,to=+process.argv[3]||31,d=+process.argv[4]||240,yaw=+process.argv[5]||-.21,cols=+process.argv[6]||Math.min(to-from,6),w=d,h=d*1.2|0

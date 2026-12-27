@@ -1,4 +1,4 @@
-import {createGame} from '/workspace/sites/elsefall/dist/js/game.js';
+import {createGame} from '/workspace/sites/nomen/dist/js/game.js';
 const w=createGame(process.argv[2]||'Smudge',{autoplay:true,seed:+process.argv[3]||5});let t=0;
 for(;t<450*25&&!Number.isInteger(w.winner);t++){
   w.step(.04,{});

@@ -1,8 +1,8 @@
 from pathlib import Path
 t=Path('tmp/pdfs/third')
 b=Path('tmp/pdfs/second/edition.py').read_text()
-pre=b[:b.index("add_page(1,'Elsefall")]
-pre=pre.replace("tmp/pdfs/second/full.pdf","tmp/pdfs/third/full.pdf").replace('ELSEFALL II  /  31 Heroes of Orra','ELSEFALL  /  Hero mechanics, VFX and the 5v5 battlefield').replace('ELSEFALL  /  Character edition','ELSEFALL  /  Combat edition').replace('WORLD & HERO GUIDE','COMBAT EDITION').replace('   /   45','   /   84').replace('    /    45','    /    84').replace('EDITION II','EDITION III')
+pre=b[:b.index("add_page(1,'NOMEN")]
+pre=pre.replace("tmp/pdfs/second/full.pdf","tmp/pdfs/third/full.pdf").replace('NOMEN II  /  31 Heroes of Orra','NOMEN  /  Hero mechanics, VFX and the 5v5 battlefield').replace('NOMEN  /  Character edition','NOMEN  /  Combat edition').replace('WORLD & HERO GUIDE','COMBAT EDITION').replace('   /   45','   /   84').replace('    /    45','    /    84').replace('EDITION II','EDITION III')
 pre=pre.replace(" if pno!=1:\n  line"," if pno!=1:\n  label(412,976,'HEROES 02    /    MAP 04','M',11,gold if inv else rust,'center');link(315,952,94,43,2);link(409,952,96,43,4)\n  line")
 pre=pre.replace("c.setSubject('World atlas, character design and gameplay direction for an original 5v5 Roblox MOBA')","c.setSubject('Aster Central map, three lanes, 31 illustrated heroes, skill mechanics, VFX, learning curves and the world of Orra')")
 (t/'setup.py').write_text(pre)

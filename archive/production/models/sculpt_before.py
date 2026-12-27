@@ -1,4 +1,4 @@
-"""Shape language for Elsefall 3D • run from project root with Blender 4.3."""
+"""Shape language for NOMEN 3D • run from project root with Blender 4.3."""
 import bpy,bmesh,json,math
 from math import sin,cos,pi
 bpy.ops.wm.read_factory_settings(use_empty=True)

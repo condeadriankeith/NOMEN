@@ -1,4 +1,4 @@
-import {createGame,HEROES} from '/workspace/sites/elsefall/dist/js/game.js';
+import {createGame,HEROES} from '/workspace/sites/nomen/dist/js/game.js';
 import assert from 'node:assert/strict';
 assert.equal(Object.keys(HEROES).length,31);
 for(const h of Object.keys(HEROES)){

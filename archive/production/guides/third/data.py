@@ -41,7 +41,7 @@ def smartline(x,y,w,s,font,size,col,align='left'):
 def pageheading(n,t,l,fright,dark=False):
  add_page(n,t,night if dark else '#FFFFFF')
  col1,col2,stroke=(gold,pale,blue) if dark else (rust,soft,'#C8CDCB')
- star(39,37,7,col1);label(54,41,'ELSEFALL','B',13,ivory if dark else ink)
+ star(39,37,7,col1);label(54,41,'NOMEN','B',13,ivory if dark else ink)
  label(137,41,'/   '+l,'M',11.5,col2)
  label(685,41,fright+'   /   '+str(n).zfill(2),'M',11.5,col1,'right')
  line(34,58,685,58,stroke);link(31,10,106,45,3);link(550,9,139,45,3)

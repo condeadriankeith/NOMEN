@@ -36,7 +36,7 @@ label(40,924,'PROPOSED ACCEPTANCE TESTS   /   DEVICE RESULTS PENDING','M',11.5,j
 finish()
 start(84,'Motion references and design notes','REFERENCE LIBRARY')
 hd('Motion references',40)
-smart(40,154,638,'Open a row to visit the reference. The illustrations and timing values in this guide are original concepts for Elsefall. The linked examples informed movement, readability and production choices.','L',17,23,body,3)
+smart(40,154,638,'Open a row to visit the reference. The illustrations and timing values in this guide are original concepts for NOMEN. The linked examples informed movement, readability and production choices.','L',17,23,body,3)
 rr=[
 ('01','Pinterest','Character skill effects VFX','Public previews showed contrasting attack silhouettes. Full clip playback required sign-in. The motion studies below use the artists’ public GIFs.','https://www.pinterest.com/search/pins/?q=character%20skill%20effects%20vfx'),
 ('02','Inguz   /   Real Time VFX','Hand-drawn slash and impact','See the lightning and impact loops. A hard angular shape collapses to a small bright core, then breaks into short streaks. Compare Jolt on page 48.','https://realtimevfx.com/t/hand-drawn-slash-impact-idea-unity-3d/17503'),

@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('../tmp/sculpt_before.py').read_text().replace('Elsefall','NOMEN')
+s=Path('../tmp/sculpt_before.py').read_text().replace('NOMEN','NOMEN')
 s=s[:s.index('def contour')] + '''
 # Smooth, continuous cartoon profile. Rest surface in +Z, eye sockets and lips are
 # recorded for projecting the facial ink back onto the same contours on the rig.

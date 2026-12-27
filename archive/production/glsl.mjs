@@ -1,7 +1,7 @@
 import {createRequire} from 'module'
-import {createStage} from './elsefall/dist/js/stage.js'
-import {createGame} from './elsefall/dist/js/game.js'
-import * as T from './elsefall/node_modules/three/build/three.module.js'
+import {createStage} from './nomen/dist/js/stage.js'
+import {createGame} from './nomen/dist/js/game.js'
+import * as T from './nomen/node_modules/three/build/three.module.js'
 import fs from 'node:fs'
 const require=createRequire(import.meta.url),{createCanvas}=require('@napi-rs/canvas')
 globalThis.document={createElement(){return createCanvas(2,2)}}

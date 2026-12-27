@@ -11,9 +11,9 @@ for name,f in [('B','dm-sans/DMSans_700Bold'),('R','dm-sans/DMSans_400Regular'),
 W,H=720,1000
 dest='tmp/pdfs/third/full.pdf'
 c=canvas.Canvas(dest,pagesize=(W,H),pageCompression=1)
-c.setTitle('ELSEFALL  /  Hero mechanics, VFX and the 5v5 battlefield')
+c.setTitle('NOMEN  /  Hero mechanics, VFX and the 5v5 battlefield')
 c.setSubject('Aster Central map, three lanes, 31 illustrated heroes, skill mechanics, VFX, learning curves and the world of Orra')
-c.setAuthor('ELSEFALL  /  Combat edition')
+c.setAuthor('NOMEN  /  Combat edition')
 ivory='#F7F4EC';ink='#132136'; body='#253955';soft='#51617A';rule='#CBD0CF';night='#0D1A2C';pale='#DBE7EF';muted='#ABC0D3';gold='#F4C574'; blue='#2F4F6B';rust='#A53B28';teal='#006D67';jade='#70E5D3'
 def fc(col): c.setFillColor(HexColor(col))
 def sc(col): c.setStrokeColor(HexColor(col))
@@ -65,7 +65,7 @@ def start(num,title,sec='',dark=False):
  rect(0,0,W,H,night if dark else ivory)
  if num==1:return
  star(44,39,7,gold if dark else rust)
- label(60,43,'ELSEFALL', 'B',13,gold if dark else rust)
+ label(60,43,'NOMEN', 'B',13,gold if dark else rust)
  label(148,43,'/   '+sec,'M',11.8,muted if dark else soft)
  label(680,43,'CONTENTS    03', 'M',11.8,muted if dark else soft,'right');link(556,18,132,38,3)
  line(40,57,680,57,'#344962' if dark else rule)
@@ -158,11 +158,11 @@ def add_page(n,t,bg='#FFFFFF'):
  rect(0,0,W,H,bg)
 def footer(n):
  line(34,950,686,950,'#CBC5BA')
- label(34,975,'ELSEFALL   /   EDITION III','M',11,soft)
+ label(34,975,'NOMEN   /   EDITION III','M',11,soft)
  label(359,975,'ROSTER  02','M',11,rust,'center');link(286,952,140,44,2)
  label(686,975,'%02d    /    84'%n,'M',11,soft,'right')
 def titleband(n,title):
- star(40,38,7,rust);label(56,42,'ELSEFALL','B',13,ink)
+ star(40,38,7,rust);label(56,42,'NOMEN','B',13,ink)
  label(141,42,'/   '+title,'M',11.4,soft)
  label(686,42,'CONTENTS    03','M',11.4,rust,'right');link(568,11,126,45,3)
  line(34,58,686,58,'#CBC5BA')

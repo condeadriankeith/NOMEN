@@ -1,4 +1,4 @@
-ELSEFALL  •  ASTER CENTRAL
+NOMEN  •  ASTER CENTRAL
 Web prototype 02  /  One player and nine simulated heroes
 
 Extract the archive. Run this command from the extracted directory with Python 3

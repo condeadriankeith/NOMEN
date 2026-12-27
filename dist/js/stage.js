@@ -1,4 +1,4 @@
-// Elsefall · Aster Central. Every rail, clock, plant and building is generated locally.
+// NOMEN · Aster Central. Every rail, clock, plant and building is generated locally.
 import * as T from 'three'
 const {PI,sin,cos,hypot,max,min,floor,sqrt,abs,atan2}=Math, TURN=2*PI, Q=PI/2, D=1/sqrt(2);
 const range=(a,b,t)=>a+(b-a)*t

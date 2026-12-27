@@ -1,4 +1,4 @@
-import {BOOK} from '/workspace/sites/elsefall/dist/js/codex.js';
+import {BOOK} from '/workspace/sites/nomen/dist/js/codex.js';
 import fs from 'node:fs';
 const attacks=Object.fromEntries(fs.readFileSync('/workspace/scratch/8486d139521b/tmp/pdfs/third/attacks.txt','utf8').trim().split('\n').map(s=>s.split('|')));
 const heroes={

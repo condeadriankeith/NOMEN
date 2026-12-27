@@ -1,9 +1,9 @@
 from pathlib import Path
 folder=Path('tmp/pdfs/second')
 old=Path('tmp/pdfs/book.py').read_text()
-pre=old[:old.index("start(1,'ELSEFALL'")]
+pre=old[:old.index("start(1,'NOMEN'")]
 pre=pre[:pre.index('src=[')]+pre[pre.index('def fc('):]
-pre=pre.replace('output/pdf/Elsefall_World_and_Hero_Guide.pdf','tmp/pdfs/second/full.pdf').replace("c.setTitle('ELSEFALL  /  The City at 03:17')","c.setTitle('ELSEFALL II  /  31 Heroes of Orra')").replace("c.setAuthor('ELSEFALL  /  Concept edition')","c.setAuthor('ELSEFALL  /  Character edition')").replace('CONTENTS    02','CONTENTS    03').replace('link(556,18,132,38,2)','link(556,18,132,38,3)').replace("f'{pno:02}   /   21'","f'{pno:02}   /   45'")
+pre=pre.replace('output/pdf/NOMEN_World_and_Hero_Guide.pdf','tmp/pdfs/second/full.pdf').replace("c.setTitle('NOMEN  /  The City at 03:17')","c.setTitle('NOMEN II  /  31 Heroes of Orra')").replace("c.setAuthor('NOMEN  /  Concept edition')","c.setAuthor('NOMEN  /  Character edition')").replace('CONTENTS    02','CONTENTS    03').replace('link(556,18,132,38,2)','link(556,18,132,38,3)').replace("f'{pno:02}   /   21'","f'{pno:02}   /   45'")
 tail=old[old.index("start(2,'The call and contents'"):old.index("for j in range(5):\n shade=")]
 tail=tail.replace("start(2,'The call and contents'","start(36,'The opening call'").replace("start(3,'Map of Orra'","start(37,'Map of Orra'").replace("start(4+j,title","start(38+j,title").replace("start(7,'Aster and the other worlds'","start(41,'Aster and the other worlds'").replace("start(8,'Factions and the buried pact'","start(42,'Factions and the buried pact'")
 tail=tail.replace("[(3,'Map of Orra'),(4,'Six civilizations'),(7,'Aster and the other worlds'),(8,'Factions and the buried pact'),(9,'Hero stories and abilities'),(19,'The 5v5 battlefield'),(20,'Animation and effects'),(21,'The first season')]","[(37,'Map of Orra'),(38,'Six civilizations'),(41,'Aster and the other worlds'),(42,'Factions and the buried pact'),(2,'Illustrated roster'),(43,'The 5v5 battlefield'),(44,'Animation and effects'),(45,'The first season')]")

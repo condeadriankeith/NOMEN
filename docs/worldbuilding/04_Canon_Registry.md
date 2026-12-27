@@ -5,7 +5,7 @@ Version 0.1
 APPROVED: explicitly accepted creative decision. PROPOSED: draft awaiting approval. BELIEF: in-world claim, not necessarily true. MYSTERY: intentionally unanswered question. RETIRED: superseded concept retained for audit.
 
 ## Decisions
-DEC-001 APPROVED: NOMEN working title; ELSEFALL retired as working title.
+DEC-001 APPROVED: NOMEN is the approved game title.
 DEC-002 APPROVED: combine Convergence, Inheritance, Broken Accord and Unrecorded Age across history.
 DEC-003 APPROVED: multiple divine origins, magic sources, continents and worlds.
 DEC-004 APPROVED: diverse biological, artificial and conceptual beings.
