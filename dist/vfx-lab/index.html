@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOMEN · Effects atelier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091421;color:#eceddf;font:15px/1.52 system-ui}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,26vw);min-height:100svh}
+section{position:relative;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#19364c,#091421 72%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+aside{padding:clamp(20px,3vw,46px);background:#101e2c;border-left:1px solid #334650}h1{font:normal clamp(38px,5vw,75px)/1.08 Georgia;margin:.44em 0 .13em;letter-spacing:-.04em}
+header,nav{position:absolute;left:5%;right:5%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{top:5%;pointer-events:none}nav{bottom:5%}small,label,header{font:bold 11px/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#c8ab7a}p{color:#c5cfda}header span{margin-left:auto;color:#abbac6}
+input{flex:1;min-width:90px;accent-color:#ecb45c}button,select{font:inherit;color:inherit;background:#12283b;border:1px solid #44596b;border-radius:4px;min-height:42px;padding:.48em .83em;cursor:pointer}button:hover,button:focus-visible{border-color:#edc99a}select{width:100%;margin-top:8px}summary{cursor:pointer;padding:.58em 0}details{border-top:1px solid #344659}details p{margin-top:0;font-size:14px}#source{color:#f2c577;font-style:italic}#notice{position:absolute;top:36%;padding:4%;pointer-events:none}
+@media(max-width:800px){main{display:block}section{height:56svh;min-height:380px}aside{border:0}header span{display:none}button{font-size:13px}nav{gap:6px}}
+</style>
+<main>
+<section id="stage">
+<header>NOMEN &nbsp; / &nbsp; EFFECTS ATELIER <span>Drag to orbit · Scroll to zoom</span></header>
+<p id="notice">Loading the 3D study…</p>
+<nav><button id="play">Pause</button><input aria-label="Effect phase" id="time" type="range" min="0" max="1000"><button id="view">Overhead</button><button id="next">Next →</button></nav>
+</section>
+<aside>
+<label for="champ">Champion</label><select id="champ"></select>
+<h1 id="title"></h1><div id="source"></div><p id="desc"></p>
+<small>Ability reference</small><div id="skills"></div>
+<p>Each looping study demonstrates one signature form in isolation. The ability notes describe the playable kit. Timing and distances in this viewer are illustrative.</p>
+</aside></main>
+<script type="module">
+import * as T from '../lib/three.module.min.js'
+import {HEROES} from '../js/game-data.js'
+import {direction} from './direction.js'
+import {instrument} from './forms.js'
+const el=id=>document.getElementById(id),stage=el('stage'),sel=el('champ'),time=el('time')
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.05,100)
+let render
+try{render=new T.WebGLRenderer({antialias:true,alpha:true})}
+catch(e){el('notice').textContent='This viewer needs a WebGL 2 browser.';throw e}
+el('notice').remove();stage.prepend(render.domElement)
+render.setPixelRatio(Math.min(2,devicePixelRatio));render.toneMapping=T.ACESFilmicToneMapping
+const key=new T.DirectionalLight(0xffeada,3);key.position.set(-2,5,4)
+scene.add(key,new T.HemisphereLight(0xceeeff,0x6978ae,1.9))
+const grid=new T.GridHelper(9,18,0x46627a,0x294156);grid.position.y=-.02;scene.add(grid)
+new ResizeObserver(()=>{camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();render.setSize(stage.clientWidth,stage.clientHeight,false)}).observe(stage)
+let phase=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,fx,az=.18,elev=.46,dist=7.4,drag
+for(const n in HEROES)sel.add(new Option(n,n))
+function show(){
+ fx?.dispose()
+ const hero=sel.value,h=HEROES[hero], [origin,kind,text]=direction[hero]
+ fx=instrument(scene,kind,h.color);phase=paused ? .46 : 0
+ el('title').textContent=hero;el('source').textContent=origin+' · '+h.r.name
+ el('desc').textContent=text;el('skills').replaceChildren()
+ for(const k of ['passive','attack','q','e','r']){
+  const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p')
+  s.textContent=k.toUpperCase()+'  /  '+h[k].name;p.textContent=h[k].desc;d.append(s,p);el('skills').append(d)
+ }
+}
+sel.onchange=show;show()
+el('next').onclick=()=>{sel.selectedIndex=(sel.selectedIndex+1)%sel.length;show()}
+function playback(){el('play').textContent=paused?'Play':'Pause'}
+playback();el('play').onclick=()=>{paused=!paused;playback()}
+el('view').onclick=()=>{elev=elev>1.4?.46:1.53;el('view').textContent=elev>1.4?'Perspective':'Overhead'}
+time.oninput=()=>{paused=true;playback();phase=+time.value/1000}
+const c=render.domElement
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,az,elev]}
+c.onpointermove=e=>{if(drag){az=drag[2]-(e.clientX-drag[0])*.009;elev=T.MathUtils.clamp(drag[3]+(e.clientY-drag[1])*.007,.07,1.54)}}
+c.onlostpointercapture=()=>drag=null
+c.onwheel=e=>{e.preventDefault();dist=T.MathUtils.clamp(dist+e.deltaY*.006,4,13)}
+let last=performance.now()
+render.setAnimationLoop(now=>{
+ if(!paused)phase=(phase+Math.min(65,now-last)/2000)%1
+ last=now;time.value=1000*phase
+ const d=dist/Math.min(1,camera.aspect)
+ camera.position.set(d*cos(elev)*sin(az),.52+d*sin(elev),d*cos(elev)*cos(az));camera.lookAt(0,.52,0)
+ fx.paint(phase);render.render(scene,camera)
+})
+function cos(a){return Math.cos(a)}function sin(a){return Math.sin(a)}
+</script></html>

@@ -18,6 +18,9 @@ Run `python restore.py` once after cloning. It joins numbered parts for the Blen
 
 ## Project files
 
+- [Smudge V8](models/Smudge/v8/) — [landscape preview](models/Smudge/v8/Smudge_V8.mp4), [motion reel](models/Smudge/v8/Motion.mp4) and reusable Blender character.
+- [VFX field guide](docs/vfx/NOMEN_VFX_Field_Guide.pdf) · [production notes](docs/vfx/Production.md) · [31 champion studies](docs/vfx/Roster.md). With the local server running, open the [3D effects viewer](http://127.0.0.1:8080/vfx-lab/).
+
 - [Smudge V7](models/Smudge/v7/) — revised robe motion, fuller brush and 14-second character preview. [Portrait](models/Smudge/v7/Portrait.jpg) · [Brush detail](models/Smudge/v7/Brush.jpg) · [Movie](models/Smudge/v7/Smudge_v7.mp4)
 - [Smudge V4](models/Smudge/v4/) — rigged Blender study, T-pose, portrait and animation preview. Run `python restore.py` to assemble the Blender file.
 
