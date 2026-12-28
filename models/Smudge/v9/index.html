@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smudge · NOMEN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 64% 42%,#173456,#081425 55%,#040c16);color:#fff1d6;font:16px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{display:flex;align-items:center;justify-content:center;gap:6vw;padding:4vh 5vw;width:100%}
+section{max-width:22rem}
+small,button{font:600 .74rem/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase}
+small{color:#f2b863}
+h1{font:normal clamp(3rem,7vw,7rem)/1 Georgia;margin:.2em 0;letter-spacing:-.06em}
+p{margin:.4rem 0 2rem;color:#bad1e3}
+figure{margin:0;position:relative;aspect-ratio:54/25;width:min(68vw,124svh,65rem);box-shadow:0 1rem 5rem #0006;outline:1px solid #d7ac694a;outline-offset:6px}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+[hidden]{display:none}
+nav{display:flex;gap:.5rem;flex-wrap:wrap}
+button{min-height:44px;padding:.7rem 1rem;background:transparent;color:inherit;border:1px solid #92816b;cursor:pointer}
+button:first-child,button:hover{color:#101d32;background:#f3c881}
+button:focus-visible{outline:3px solid #83d4ff;outline-offset:2px}
+output{display:block;margin:1.2rem 0;color:#acc8de;font-size:.83rem}
+@media(max-width:980px){main{flex-direction:column-reverse;gap:3svh;padding:3svh 4vw}section{text-align:center}nav{justify-content:center}figure{width:min(90vw,99svh)}h1{font-size:2.7rem;margin:.05em}p{margin-bottom:.7rem}button{padding:.5rem .68rem}output{margin:.65rem 0}}
+</style>
+<main>
+<section>
+<small>Nomen &nbsp; / &nbsp; Orra</small>
+<h1>Smudge</h1>
+<p>The Bridge Painter · Last Ferry</p>
+<nav aria-label="Performance controls">
+<button id="action">Play</button>
+<button id="skip">Skip to idle</button>
+<button id="sound">Mute</button>
+</nav>
+<output id="status" aria-live="polite">Last Ferry · 12 seconds</output>
+<a style="color:#f2b863" href="Glance.jpg">View portrait</a></section>
+<figure>
+<video id="intro" playsinline preload="auto" poster="Last_Ferry.jpg" src="Last_Ferry.mp4" aria-label="Smudge paints a koi that leaps out of a blue wave"></video>
+<video id="idle" hidden playsinline muted loop preload="auto" src="Idle.mp4" aria-label="Smudge watches the koi swim beside his brush"></video>
+</figure>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const [intro,idle,action,skip,sound,label]=['intro','idle','action','skip','sound','status'].map(byId);
+let mode='ready',serial=0;
+async function show(next){
+  const id=++serial, resting=next==='idle';
+  mode=next;
+  const clip=resting?idle:intro;
+  const other=resting?intro:idle;
+  other.pause();
+  clip.currentTime=0;
+  skip.hidden=false;skip.textContent=resting?'Pause idle':'Skip to idle';
+  action.textContent=resting?'Replay':'Pause';
+  sound.hidden=resting;
+  label.textContent=resting?'Idle · 4 second loop':'Entrance · 8 seconds';
+  try{
+    await clip.play();
+    if(id!==serial)return;
+    other.hidden=true;
+    clip.hidden=false;
+  }catch(e){
+    if(id!==serial)return;
+    mode='ready';action.textContent='Play';skip.hidden=false;
+    label.textContent='Keep both MP4 files beside this page and try again.';
+  }
+}
+action.onclick=()=>{
+  if(mode==='entrance'){
+    intro.pause();mode='paused';action.textContent='Resume';label.textContent='Paused';
+  }else if(mode==='paused'){
+    intro.play();mode='entrance';action.textContent='Pause';label.textContent='Entrance · 8 seconds';
+  }else show('entrance');
+};
+sound.onclick=()=>{intro.muted=!intro.muted;sound.textContent=intro.muted?'Unmute':'Mute'};
+skip.onclick=()=>{
+  if(mode!=='idle')return show('idle');
+  if(idle.paused){idle.play();skip.textContent='Pause idle'}
+  else{idle.pause();skip.textContent='Resume idle'}
+};
+function watch(){
+  if(mode==='entrance'&&intro.currentTime>=8)show('idle');
+  requestAnimationFrame(watch);
+}
+intro.onended=()=>{if(mode==='entrance')show('idle')};
+watch();
+</script>
+</html>
