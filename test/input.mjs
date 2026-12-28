@@ -19,6 +19,9 @@ globalThis.cancelAnimationFrame=()=>{}
 globalThis.requestAnimationFrame=fn=>{tick=fn}
 let tick,time=performance.now()
 const draw=()=>tick(time+=48)
+const {readFile}=await import('node:fs/promises')
+const {prepareSmudge}=await import('../dist/js/smudge.js')
+assert(await prepareSmudge(async()=>new Response(await readFile(new URL('../dist/models/smudge-v9.bin',import.meta.url)))))
 const {play}=await import('../dist/js/play.js')
 const game=await play('April',{portrait:()=>''})
 const key=(k)=>handlers.get('win').keydown({key:k,preventDefault(){}})

@@ -1,3 +1,4 @@
+import {smudgeActor} from './smudge.js'
 // NOMEN | Character assembly and performance.
 import {embellish} from './costumes.js'
 // The silhouette is composed in a +Z facing bind pose. One draw per animated joint.
@@ -945,6 +946,10 @@ function build(u){
  return root
 }
 export function createActor(unit,lod=unit.id>=0?'medium':'studio'){
+ if(unit.kind==='hero'&&unit.name==='Smudge'){
+  const shadow=new THREE.Mesh(shadowGeometry,shadowMaterial);shadow.name='shadow';shadow.scale.setScalar(2.73);shadow.position.y=.09
+  const actor=smudgeActor(unit,shadow);if(actor)return actor
+ }
  detail=lod==='studio'
  const key=lod+'|'+unit.kind+'|'+unit.name+'|'+(unit.kind==='minion'?unit.team:'')
  if(!prototypes.has(key))prototypes.set(key,build(unit))

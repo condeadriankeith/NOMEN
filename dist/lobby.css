@@ -116,3 +116,7 @@ footer{bottom:1dvh}#profile{top:43%;width:41vw}#profile p{font-size:3vh;margin:1
 #tools{top:calc(11dvh + 5px);right:3vw}
 #theatre canvas{top:15%;height:65%}
 }
+
+#modal video{display:block;background:#030e20;width:100%;max-height:calc(88dvh - 110px);aspect-ratio:54/25;object-fit:contain}
+#switch #ferry{color:#ffd892}
+@media(orientation:portrait) and (max-width:400px){#tools:has(#ferry:not([hidden])){right:2%;gap:3px}#switch #ferry{padding-inline:.35em}}

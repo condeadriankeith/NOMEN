@@ -71,10 +71,15 @@ async function view(){
  $('#menu').classList.toggle('live',three)
  $('#model').setAttribute('aria-pressed',three);$('#splash').setAttribute('aria-pressed',!three)
  $('#replay').hidden=!three
+ $('#ferry').hidden=current!=='Smudge'
  if(!three||home)return
  const token=revision
  try{
   const {inspect}=await import('./viewer.js')
+  if(current==='Smudge'){
+   const {prepareSmudge}=await import('./smudge.js')
+   if(!await prepareSmudge()&&token===revision)toast('Showing the lightweight model. Select 3D Model to retry.')
+  }
   if(token===revision)showcase=inspect($('#theatre'),current)
  }catch(e){console.error(e);three=false;view();toast('Model unavailable. Showing artwork.')}
 }
@@ -84,6 +89,15 @@ function preview(n=current){
 }
 $('#splash').onclick=()=>{three=false;view()}
 $('#model').onclick=()=>{three=true;view()}
+$('#ferry').onclick=()=>{
+ if(current!=='Smudge'||game)return
+ dialog('film','Smudge · Last Ferry','<video aria-label="Smudge paints a koi on the bridge at dusk" controls playsinline src="models/last-ferry.mp4"></video>')
+ const film=modal.querySelector('video')
+ film.muted=!prefs.on
+ film.volume=prefs.sfx/100
+ film.play().catch(()=>{})
+ cleanup=()=>{film.pause();film.removeAttribute('src');film.load()}
+}
 $('#replay').onclick=()=>showcase?.replay()
 $('#brand').onclick=landing
 

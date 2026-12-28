@@ -1,3 +1,4 @@
+import {prepareSmudge} from './smudge.js'
 import * as THREE from 'three'
 import {battleActor} from './battleActor.js'
 import {createStage} from './stage.js'
@@ -20,6 +21,7 @@ function costume(base){
 const tilt=55*Math.PI/180
 export const sin=Math.sin(tilt),cos=Math.cos(tilt)
 export async function renderer(w){
+ if(w.heroes.some(u=>u.name==='Smudge'))await prepareSmudge()
  let canvas=document.querySelector('#world'),renderer,scene,stage,cam,flat
  const cache=new Map(),camera={x:w.player.x,z:w.player.z-4,scale:6,width:1,height:1,dpr:1,shake:0}
  const shades=new Set()
