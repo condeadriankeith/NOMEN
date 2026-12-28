@@ -57,3 +57,27 @@ for(const reduced of [false,true]){
   assert(disposed && v.removed && v.paused && !classes.has('river'))
 }
 console.log('PASS selection, replay, reduced motion, suspension, idle seek and fallback')
+
+// An HTTP server without range requests still gets the closing idle.
+const read=globalThis.fetch
+try{
+  let reads=0
+  globalThis.matchMedia=()=>({matches:false})
+  globalThis.fetch=async()=>{reads++;return new Response(new Uint8Array([1]))}
+  const stage=entrance(host,prefs,modal)
+  const v=host.video
+  v.seekable={length:0}
+  v.currentTime=7
+  v.ontimeupdate()
+  v.currentTime=12
+  await v.onended()
+  assert.match(v.src,/^blob:/)
+  assert.equal(v.currentTime,8)
+  await v.onended()
+  assert.equal(reads,1)
+  stage.replay()
+  assert.equal(v.currentTime,0)
+  stage.dispose()
+  assert.equal(v.ontimeupdate,null)
+  console.log('PASS non-seekable video idle fallback and replay')
+}finally{globalThis.fetch=read}

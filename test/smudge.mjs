@@ -8,7 +8,7 @@ import {raster} from '../dist/js/raster.js'
 let reads=0
 const load=async()=>{
   reads++
-  return new Response(await readFile(new URL('../dist/models/smudge-v10.bin', import.meta.url)))
+  return new Response(await readFile(new URL('../dist/models/smudge-v11.bin', import.meta.url)))
 }
 assert.deepEqual(await Promise.all([prepareSmudge(load),prepareSmudge(load)]),[true,true])
 assert.equal(reads,1)
@@ -18,7 +18,7 @@ for(const [world,team,bot] of [[hero,0,false],[ally,0,true],[enemy,1,true]]){
   assert.equal(unit.team,team)
   assert.equal(unit.bot,bot)
   const actor=battleActor(unit)
-  const mesh=actor.root.getObjectByName('Smudge V10')
+  const mesh=actor.root.getObjectByName('Smudge V11')
   assert(mesh)
   const clips=new Set(),skills=new Set()
   for(let i=0;i<360;i++){
@@ -46,3 +46,30 @@ for(const [world,team,bot] of [[hero,0,false],[ally,0,true],[enemy,1,true]]){
   console.log(bot?'AI':'Player',team,[...clips],[...skills],pixels)
   actor.dispose()
 }
+
+// Identical time and pose, different turn histories. Check visible deformation
+// without relying on an object's root transform to create apparent motion.
+const bytes=await readFile(new URL('../dist/models/smudge-v11.bin',import.meta.url))
+const {regions,checks}=JSON.parse(bytes.subarray(4,4+bytes.readUInt32LE()))
+const player=createGame('Smudge').player
+player.id=-1
+const [a,b]=[battleActor(player),battleActor(player)]
+const positions=actor=>actor.root.getObjectByName('Smudge V11').geometry.attributes.position.array
+function difference(ranges){
+  const p=positions(a),q=positions(b)
+  let largest=0
+  for(const [lo,hi] of ranges)for(let i=lo*3;i<hi*3;i++)largest=Math.max(largest,Math.abs(p[i]-q[i]))
+  return largest
+}
+for(let i=0;i<15;i++){
+  a.root.rotation.y=i*.065
+  for(const actor of [a,b])actor.update(player,1/60,i/60)
+}
+for(const key of ['coat','brush','thread','ties'])assert(difference(regions[key])>.04,key)
+assert.equal(difference(checks.Lacquered),0)
+assert.equal(difference(checks['ArmL.Cloth']),0)
+for(let i=15;i<85;i++)for(const actor of [a,b])actor.update(player,1/60,i/60)
+for(const key of ['coat','brush','thread','ties'])assert(difference(regions[key])<.005,key)
+assert(difference([[0,positions(a).length/3]])>.018,'gaze varies after inertia settles')
+a.dispose();b.dispose()
+console.log('PASS turn reaction, damping, shoulder and handle anchors, camera gaze')

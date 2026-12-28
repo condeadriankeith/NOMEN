@@ -18,7 +18,7 @@ Run `python restore.py` once after cloning. It joins numbered parts for the Blen
 
 ## Project files
 
-- [Smudge V10 · Last Ferry](models/Smudge/v10/) — [watch the sequence](dist/models/last-ferry-v10.mp4) · [gameplay rig and tests](tools/Smudge.md). Choose Smudge and select **3D Model** for the Blender entrance. Drag to rotate the playable model.
+- [Smudge V11 · Last Ferry](models/Smudge/v11/) — [watch the sequence](dist/models/last-ferry-v11.mp4) · [gameplay rig and tests](tools/Smudge.md). Choose Smudge and select **3D Model** for the Blender entrance. Drag to rotate the playable model.
 
 - [Smudge V9 · Last Ferry](models/Smudge/v9/) — [watch the film](models/Smudge/v9/Last_Ferry.mp4) · [portrait](models/Smudge/v9/Glance.jpg) · [the painted koi](models/Smudge/v9/Last_Ferry.jpg)
 - [Smudge V8](models/Smudge/v8/) — [landscape preview](models/Smudge/v8/Smudge_V8.mp4), [motion reel](models/Smudge/v8/Motion.mp4) and reusable Blender character.
@@ -40,3 +40,16 @@ Run `python restore.py` once after cloning. It joins numbered parts for the Blen
 Reference images are for visual research. Their respective creators retain their rights. No license to reuse third-party assets is granted by this repository.
 
 ![NOMEN roster](art/NOMEN_Roster.jpg)
+
+## Look up code with Graphify
+
+Install [uv](https://docs.astral.sh/uv/) and run these commands at the repository root. The first run downloads the pinned Graphify package. Extraction uses local code parsing. The generated indexes stay in the ignored graphify-out directory, outside the deployed site.
+
+```sh
+python tools/local-graph.py
+python tools/local-graph.py game path createActor deform
+python tools/local-graph.py game explain pigment_strokes
+python tools/local-graph.py art explain models_smudge_v11_refine_solve
+```
+
+Rerun the first command after a pull or source change. Use the game map for files relative to dist/js and the art map for repository scripts, tests and Blender generators. The separate game pass is important because Graphify normally treats dist as compiled output. Start with a path or a single symbol and read only the referenced source files. This code-only pass excludes the character meshes, films and production documents.

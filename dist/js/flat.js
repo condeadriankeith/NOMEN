@@ -1,3 +1,4 @@
+import {projectInk} from './pigment.js'
 // Low-power path. The static scenery is an offline render of createStage.
 // Characters are projected in real time from the shared 3D animation rig.
 import {Group} from 'three'
@@ -84,6 +85,7 @@ export async function createFlat(canvas,w){
   const W=canvas.width,H=canvas.height,a=W/2-x*s,b=H/2-z*s*slope,t=w.time
   frame++
   background(x,z,s,t,a,b,W,H)
+  projectInk(c,w,a,b,s,slope,rise)
   const near=w.units.filter(u=>!u.hidden&&!u.dead&&abs(u.x-x)<W/(2*s)+19&&abs(u.z-z)<H/(2*s*slope)+30).sort((a,b)=>a.z-b.z)
   for(const u of near){
    const X=a+u.x*s,Y=b+u.z*s*slope,r=u.r*s,hero=u.kind==='hero'

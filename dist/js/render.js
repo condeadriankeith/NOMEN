@@ -1,3 +1,4 @@
+import {inkMesh} from './pigment.js'
 import {prepareSmudge} from './smudge.js'
 import * as THREE from 'three'
 import {battleActor} from './battleActor.js'
@@ -22,7 +23,7 @@ const tilt=55*Math.PI/180
 export const sin=Math.sin(tilt),cos=Math.cos(tilt)
 export async function renderer(w){
  if(w.heroes.some(u=>u.name==='Smudge'))await prepareSmudge()
- let canvas=document.querySelector('#world'),renderer,scene,stage,cam,flat
+ let canvas=document.querySelector('#world'),renderer,scene,stage,cam,flat,ink
  const cache=new Map(),camera={x:w.player.x,z:w.player.z-4,scale:6,width:1,height:1,dpr:1,shake:0}
  const shades=new Set()
  let detail=1,cost=0,frames=0
@@ -46,6 +47,7 @@ export async function renderer(w){
   const sky=new THREE.HemisphereLight(0xfff4df,0xb5a5d2,1.94),sun=new THREE.DirectionalLight(0xfff6db,1.89)
   sun.position.set(-60,110,50);scene.add(sky,sun)
   stage=createStage(scene,w)
+  if(w.heroes.some(u=>u.name==='Smudge')){ink=inkMesh();scene.add(ink.mesh)}
  }catch(err){
   console.warn('Canvas renderer active',err.message)
   renderer?.dispose();renderer=null
@@ -84,9 +86,11 @@ export async function renderer(w){
    a.update(u,dt,t)
   }
   if(cache.size>45){const ids=new Set(w.units.map(u=>u.id));for(const [id,a]of cache)if(!ids.has(id)){a.dispose();cache.delete(id)}}
+  ink?.update(w)
   renderer.render(scene,cam)
  }
  function dispose(){
+  ink?.dispose()
   shades.forEach(m=>m.dispose());flat?.dispose();for(const a of cache.values())a.dispose();cache.clear();stage?.dispose();renderer?.dispose()
   const next=canvas.cloneNode(false);canvas.replaceWith(next)
  }

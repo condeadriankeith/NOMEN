@@ -1,5 +1,6 @@
 // NOMEN • The observatory. One timeline owns skeleton, lights, camera and FX.
 // Hero order follows the existing illustration indices in the codex.
+import {inkMesh} from './pigment.js'
 import {createActor} from './actors.js'
 import {signature} from './signatures.js'
 import {sound,prefs} from './sound.js'
@@ -72,6 +73,7 @@ export function performanceStage(name,options={}){
  const box=new Box3().setFromObject(root,true),height=max(12,box.max.y+.24)
  const radius=max(abs(box.min.x),abs(box.max.x),abs(box.min.z),abs(box.max.z))
  const headPt=new Vector3(),render=previewRender()
+ const ink=i===0?inkMesh():null
  let last=-1
  function paint(c,w,h,time,angle=facing,action=3,zoom=1,pitchUser=0,dragging=false){
   if(w<2||h<2)return
@@ -113,6 +115,8 @@ export function performanceStage(name,options={}){
   u.moving=phase<.82&&['skate','pounce','march','paint'].includes(mode)
   u.anim=action>.15&&action<.64?'q':t>1.02&&t<1.51?'q':'idle'
   u.animT=u.anim==='q'?(action<.64?action-.15:t-1.02):time
+  root.rotation.set(pitch,angle+turn+sin(time*.64)*.046+side*.12*v,roll)
+  u.viewPitch=pitchUser
   actor.update(u,dt,time)
   const {armR:r,armL:l,head,body,prop}=j
   if(r&&l&&head&&prop&&body){
@@ -128,7 +132,6 @@ export function performanceStage(name,options={}){
    if(j.train)j.train.rotation.y-=.31*arc*side
   }
   actor.correctPose?.()
-  root.rotation.set(pitch,angle+turn+sin(time*.64)*.046+side*.12*v,roll)
   root.scale.setScalar(grow)
   y+=height*.5*(1-cos(pitch))-.16*press
   if([6,7,9,10,29].includes(i))y+=(.28+.16*sin(time*1.84)+.33*v)*p
@@ -136,9 +139,9 @@ export function performanceStage(name,options={}){
   if(j.head)j.head.getWorldPosition(headPt);else headPt.set(x,y+height*.83*grow,0)
   const low=prefs.mode==='Performance'
   const safe=min(.823*h/height,.91*w/max(2.24*radius,12.2)),enter=1-smooth((t-1.29)/1.38)
-  const cameraHeight=height*.473,baseZoom=1+.021*sin(time*.77)*p-.065*arc+.115*enter+.043*press-.072*reach
+  const cameraHeight=height*(ink?.51:.473),baseZoom=1+.021*sin(time*.77)*p-.065*arc+.115*enter+.043*press-.072*reach
   const scale=safe*baseZoom*zoom
-  const focus=between(cameraHeight+.42*arc+.63*out+.34*reach,headPt.y-height*.072,focusZoom)
+  const focus=between(cameraHeight+.42*arc+.63*out+.34*reach,headPt.y-height*(ink?.036:.072),focusZoom)
   const pan=between(x*.21,headPt.x*.74,focusZoom)
   const tilt=.066+.1*out+.045*arc+pitchUser+.022*sin(time*.56)
   const pulse=spark*.82+burst+.14*v,ground=h*.5+focus*cos(tilt)*scale
@@ -159,14 +162,25 @@ export function performanceStage(name,options={}){
   }
   motes(c,sig,time,height,pulse,focusZoom)
   signatureScene(c,sig,clamp(t/2.43),height)
-  signatureScene(c,sig,clamp(action/1.25),height)
+  if(!ink)signatureScene(c,sig,clamp(action/1.25),height)
   if(secondary&&secondary<1&&v>.01){
    c.save();c.globalAlpha=.58*v;signatureScene(c,sig,secondary,height,false,true);c.restore()
   }
   c.restore()
   const quality=low?1:min(1.41,1440/max(w,h))
   const width=max(2,Math.round(w*quality)),rows=max(2,Math.round(h*quality))
-  const {pic,mode:engine}=render(root,{width,height:rows,scale:scale*quality,focus,x:pan,tilt,low,flash:pulse,rim:accent,headY:headPt.y,time,dragging})
+  // During a cast the same returning koi used by Clean Slate curls across
+  // the dais. Composite against the studio depth buffer, even in portrait.
+  const age=action-.04
+  const casting=ink&&age>0&&age<1.18
+  if(casting){
+   ink.update({time:age,zones:[{source:u,kind:'roll',age,delay:.5,duration:1.18,
+     x:24,z:0,x2:-24,z2:0,r:7.7}],projectiles:[]})
+   ink.mesh.position.set(0,.85,1.4)
+   ink.mesh.rotation.set(-.12,angle+.32,-.21)
+   ink.mesh.scale.setScalar(.31)
+  }
+  const {pic,mode:engine}=render(root,{effect:casting?ink.mesh:null,width,height:rows,scale:scale*quality,focus,x:pan,tilt,low,flash:pulse,rim:accent,headY:headPt.y,time,dragging})
   if(c.canvas.dataset&&c.canvas.dataset.renderer!==engine)c.canvas.dataset.renderer=engine
   c.save()
   c.globalAlpha=smooth((t-.045)/.42)*(i===28?1-.49*out*abs(sin(t*24)):1)
@@ -175,12 +189,12 @@ export function performanceStage(name,options={}){
   c.restore()
   world()
   signatureScene(c,sig,clamp((t-.55)/1.66),height,true)
-  signatureScene(c,sig,blast,height,true)
+  if(!ink||engine!=='WebGL2')signatureScene(c,sig,blast,height,true)
   contact(c,sig,impact,false,height)
   contact(c,sig,blast,true,height)
   c.restore()
  }
- return {paint,rate,facing,dispose:()=>actor.dispose()}
+ return {paint,rate,facing,dispose(){ink?.dispose();actor.dispose()}}
 }
 
 // Pointer and keyboard controls. A fresh stage owns its own observer and
@@ -195,6 +209,7 @@ export function inspect(el,name,options={}){
  zoomBtn.id='detail';zoomBtn.className='round';zoomBtn.type='button'
  const pointers=new Map()
  let played=false,drag=false,raf,last=performance.now(),time=0,action=3
+ let portraitTurn=null
  let rotation=show.facing,tilt=0,velocity=0,pinch=0,zoom=1,target=1
  function updateIcon(inside){
   const label=inside?'Show full figure':'Show portrait'
@@ -209,9 +224,19 @@ export function inspect(el,name,options={}){
   if(state!==(target>1.2))updateIcon(!state)
  }
  function reset(){
-  zoomTo(1);velocity=0;rotation=show.facing;tilt=0
+  portraitTurn=null;zoomTo(1);velocity=0;rotation=show.facing;tilt=0
  }
- zoomBtn.onclick=()=>{options.interact?.();zoomTo(target>1.2?1:2.21)}
+ zoomBtn.onclick=()=>{
+  options.interact?.()
+  const close=target<=1.2
+  if(name==='Smudge'&&close){
+   // Orbit to the open side of the grip. Pinching keeps manual orientation.
+   const delta=show.facing-.18-rotation
+   portraitTurn=rotation+Math.atan2(sin(delta),cos(delta))
+   velocity=0
+  }else portraitTurn=null
+  zoomTo(close?2.34:1)
+ }
  updateIcon(false)
  el.append(canvas,hint);document.querySelector('#tools')?.append(zoomBtn)
  const resize=()=>{
@@ -229,6 +254,7 @@ export function inspect(el,name,options={}){
  canvas.onpointerdown=e=>{
   if(pointers.size>=2||e.button!==0)return
   options.interact?.()
+  portraitTurn=null
   if(!pointers.size)drag=false
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,d:0,stamp:e.timeStamp})
@@ -260,6 +286,7 @@ export function inspect(el,name,options={}){
  canvas.onwheel=e=>{e.preventDefault();options.interact?.();zoomTo(target*exp(-.00167*max(-200,min(200,e.deltaY*(e.deltaMode?17:1)))))}
  canvas.onkeydown=e=>{
   if([' ','Enter','ArrowRight','ArrowLeft','ArrowUp','ArrowDown','+','=','-','_','Home'].includes(e.key))options.interact?.()
+  portraitTurn=null
   switch(e.key){
    case ' ':case 'Enter':if(!e.repeat)cast();break
    case 'ArrowRight':rotation+=.25;break
@@ -279,6 +306,10 @@ export function inspect(el,name,options={}){
   if(options.suspended?.()||document.hidden||!el.isConnected||document.querySelector('#modal')?.hidden===false)return
   time+=dt;action+=dt
   if(!pointers.size){velocity*=exp(-9.2*dt);rotation+=velocity*dt}
+  if(portraitTurn!==null){
+   rotation+=(portraitTurn-rotation)*(1-exp(-9*dt))
+   if(abs(rotation-portraitTurn)<.002)portraitTurn=null
+  }
   zoom+=(target-zoom)*(1-exp(-12*dt))
   if(!played&&time*show.rate>1.43){played=true;sound('e',name)}
   show.paint(c,canvas.width,canvas.height,time,rotation,action,zoom,tilt,pointers.size>0)

@@ -1,3 +1,4 @@
+import {isInk} from './pigment.js'
 import {combat,decorate,glyph,signature,flare,wake} from './signatures.js'
 import {profile} from './game-aim.js'
 import {prefs} from './sound.js'
@@ -23,6 +24,13 @@ export function effects(canvas,w,cam){
  c.save();c.translate(X(a.x),Y(a.z));c.scale(1,sin);c.rotate(Math.atan2(dz,dx))
  c.globalAlpha=Math.min(1,(1-t)*6)
  if(warn||a.team===1)c.setLineDash([7,4])
+ if(isInk(a)){
+ // Keep the exact range legible over the world-space paint.
+ c.beginPath();c.moveTo(0,-r);c.lineTo(L,-r)
+ c.arc(L,0,r,-pi/2,pi/2);c.lineTo(0,r);c.arc(0,0,r,pi/2,pi*1.5)
+ ink(edge+(warn?'26':'0d'),0);ink(edge,1.4)
+ c.restore();return
+ }
  if(a.shape==='circle'){
  ring(0,0,r,edge+'38');ring(0,0,r,edge,1.7);c.setLineDash([])
  if(warn)ring(0,0,r*a.age/a.delay,edge,2)
@@ -44,11 +52,7 @@ export function effects(canvas,w,cam){
  let y=a.shape==='cone'?1:r,poly=[0,-y,L,-r,L,r,0,y,0,-y]
  path(poly,edge+(warn?'27':'47'));path(poly,edge,1.5);c.setLineDash([])
  if(!warn){
- if(k==='paint'||k==='roll'){
- let x=k==='paint'?Math.min(1,a.age*5)*L:L*t
- for(let i=-7;i<=7;i++){const b=r*i/8;path([0,b,x*.35,b-3,x*(.95+.04*Math.cos(i*24)),b+3,x*.8,b-2],i%3?'#1d56d4':'#72ceff',r*.19)}
- if(k==='roll'){path([x,-r,x,r],'#2088f0',r*.92);path([x+4,-r,x+4,r],'#fef2c4',4)}
- }else if(k==='wall'){for(let x=0;x<L;x+=10)path([x,-r,x+6,-r*1.8,x+10,-r,x+10,r,x,r],x%20?'#e3bb80':'#fff6df')}
+ if(k==='wall'){for(let x=0;x<L;x+=10)path([x,-r,x+6,-r*1.8,x+10,-r,x+10,r,x,r],x%20?'#e3bb80':'#fff6df')}
  else if(k==='rain'){for(let j=0;j<12;j++){let x=j*L/12,b=r*Math.sin(j);path([x-14,b-46,x,b,x-1,b-20],'#95ffff',2);star(x,b,6,'white')}}
  else if(k==='thread'||k==='preview'){c.setLineDash([7,3]);path([0,0,L,0],col,2)}
  else{let B=Math.max(2,r*(1-t));path([0,0,L*.7,-B,L,0,L*.4,B],col+'c4');path([0,0,L,0],'#fffae0',2);star(L,0,B*.9,'white')}
@@ -66,6 +70,7 @@ export function effects(canvas,w,cam){
  }
  for(let z of w.zones)zone(z)
  for(let u of w.projectiles){
+ if(u.source?.name==='Smudge')continue
  const x=X(u.x),y=Y(u.z,4),col=u.source.spec?.color||colors[u.team]
  c.save();c.translate(x,y);c.rotate(Math.atan2(u.dz*sin,u.dx));let r=Math.max(3,u.r*s*.7)
  if(u.source.kind==='hero'){

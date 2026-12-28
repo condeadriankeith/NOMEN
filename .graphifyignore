@@ -1,0 +1,7 @@
+archive/
+dist/lib/
+dist/models/
+dist/assets/
+**/build/
+**/*.part*
+graphify-out/

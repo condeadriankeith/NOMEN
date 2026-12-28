@@ -1,8 +1,8 @@
 # Smudge V10 · Last Ferry
 
-[Watch the 12-second Blender sequence](../../../dist/models/last-ferry-v10.mp4) · [Game integration](../../../tools/Smudge.md)
+[Watch the 12-second Blender sequence](Last_Ferry.mp4) · [Game integration](../../../tools/Smudge.md)
 
-![Smudge opens his hand as Yun comes back over the bridge](../../../dist/models/quay-v10.jpg)
+![Smudge opens his hand as Yun comes back over the bridge](Quay.jpg)
 
 ## Performance
 

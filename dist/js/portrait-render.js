@@ -116,6 +116,13 @@ function makeStudio(){
   scene.overrideMaterial=dye
   renderer.render(scene,camera)
   scene.remove(root)
+  if(opt.effect){
+   scene.overrideMaterial=null
+   scene.add(opt.effect)
+   renderer.autoClear=false
+   try{renderer.render(scene,camera)}
+   finally{renderer.autoClear=true;scene.remove(opt.effect)}
+  }
   return broken?null:canvas
  }
  return {draw,dispose(){shadow.dispose();dye.dispose();depth.dispose();renderer.dispose()}}

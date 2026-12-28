@@ -1,4 +1,4 @@
-"""Bake Smudge V10 for the common WebGL and CPU game renderer. Blender 4.3."""
+"""Bake Smudge V11 for the common WebGL and CPU game renderer. Blender 4.3."""
 import bpy as b
 from mathutils.kdtree import KDTree
 from pathlib import Path
@@ -22,6 +22,15 @@ for o in items:
     if o.name.startswith(('ArmL.Cloth','ArmR.Cloth')):target=690
     if o.name.startswith('Mesh_') and o.name[5:].isdigit() and int(o.name[5:]) in range(309,325):target=54
     if o.active_material.name in ['Material_70','Material_71','Material_72']:target=min(54,target)
+    if o.name.startswith(('LegL.', 'LegR.', 'ArmL.', 'ArmR.')):target=n
+    if o.name.startswith('Mesh_') and int(o.name[5:].split('.')[0]) in [*range(4,15),*range(39,49),*range(55,65)]:target=min(n,215)
+    if o.name.startswith('Smudge | sculpt'):target=5030
+    if o.name.startswith('Tide •'):target=3400
+    if o.name.startswith('Ink •'):target=3700
+    if o.name.startswith('Ivory •'):target=1600
+    if o.name.startswith(('Waist |','Ribbon ','Sunset •','Pleated')):target=min(n,480)
+    if o.name.startswith(('Gaiter','Crossed collar','Gold cord','Orange braid','Back sling','Silk facing','Sling edge','Leather shoulder','Open collar')):target=min(n,174)
+    if o.name.startswith('Articulated'):target=2340
     if n>target:
         weld=o.modifiers.new('Seams','WELD');weld.merge_threshold=.0002
         mod=o.modifiers.new('Runtime','DECIMATE')
@@ -29,6 +38,9 @@ for o in items:
 g=b.context.evaluated_depsgraph_get()
 vertices=[];normals=[];colors=[];ids=[];weights=[];tri=[];morph=[];mv=[];refs=[]
 base=0
+regions={}
+aim=[]
+checks={}
 def floats(coll,k,n):
     a=np.empty((len(coll),n),'f')
     coll.foreach_get(k,a.ravel())
@@ -74,6 +86,20 @@ for o in items:
         col=palette[parts[:,1]]
         n=len(source)
     tri.append(ix+base)
+
+
+    # Broad compression folds and dye pooling survive a small on-screen footprint.
+    if o.name.startswith(('ArmL.Cloth','ArmR.Cloth','Ivory •','LegL.Cloth','LegR.Cloth','Tide •','Waist |')):
+        x,y,z=xyz[source].T
+        fold=.94+.056*np.sin(58*z+16*x+2*np.sin(23*y))+.031*np.sin(122*x-57*y+33*z)
+        if o.name.startswith('Leg'):fold*=.92+.17*np.cos(35*z)*np.exp(-((z-.52)/.24)**2)
+        col=col*fold[:,None]
+    if o.name=='Pleated breeches':
+        col[:]=[.031,.018,.033]
+        # Round the lower join toward the crotch rather than a flat cylinder.
+        xyz[:,2]+=.045*np.maximum(0,1-np.abs(xyz[:,0]-.03)/.115)*np.clip((.97-xyz[:,2])/.12,0,1)
+    if o.name in ('Mesh_13','Mesh_47','Mesh_14','Mesh_48','Mesh_9','Mesh_43'):
+        normal[:]=(0,-1,0)
     normals.append(normal[source])
     vertices.append(xyz[source])
     colors.append(col)
@@ -105,7 +131,13 @@ for o in items:
             if not len(used):continue
             morph.append(np.column_stack([used+base,np.full(len(used),len(refs))]))
             mv.append(dv[used])
+            if key.name.startswith('Aim '):
+                aim.append([len(refs),int(key.name[-1]),key.value])
             refs.append((key,key.value))
+    for name,kind in [('Ink •','brush'),('Tide •','coat'),('Ribbon ','ties'),('Vermilion silk','thread'),('ArmL.Cloth','sleeves'),('ArmR.Cloth','sleeves')]:
+        if o.name.startswith(name):regions.setdefault(kind,[]).append([base,base+n])
+    for name in ['ArmL.Cloth','ArmR.Cloth','LegL.Cloth','LegR.Cloth','ArmL.Skin','ArmR.Skin','Ferry knots','Articulated','Lacquered','Ferrule','Smudge | sculpt']:
+        if o.name.startswith(name):checks.setdefault(name,[]).append([base,base+n])
     base+=n
 assert base<65536 and len(bones)<256,base
 for o in items:
@@ -124,9 +156,9 @@ for name,length in [('Idle',96),('Walk',30),('Run',18),('Attack',32)]:
 # Packed blocks. All positions in Blender metres and all colours in linear RGB.
 w=np.rint(np.array(weights)*255).astype('i')
 w[:,0]+=255-w.sum(axis=1)
-meta=dict(version=10,vertices=base,indices=sum(t.size for t in tri),bones=len(bones),morphs=sum(map(len,mv)),signals=len(refs),clips=clips,head=index['Head'],fps=24)
+meta=dict(version=11,checks=checks,regions=regions,aim=aim,vertices=base,indices=sum(t.size for t in tri),bones=len(bones),morphs=sum(map(len,mv)),signals=len(refs),clips=clips,head=index['Head'],fps=24)
 header=json.dumps(meta).encode()
-out=Path(__file__).resolve().parents[1]/'dist/models/smudge-v10.bin'
+out=Path(__file__).resolve().parents[1]/'dist/models/smudge-v11.bin'
 out.parent.mkdir(exist_ok=True,parents=True)
 with out.open('wb') as file:
     file.write(struct.pack('<I',len(header)))
