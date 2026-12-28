@@ -1,3 +1,4 @@
+import {entrance} from './entrance.js'
 import {additions,titles,plate,family} from './folio.js'
 import {BOOK} from './codex.js'
 import {HEROES} from './game-data.js'
@@ -13,10 +14,10 @@ const modal=$('#modal'),tip=$('#tip')
 all('[data-icon]').forEach(o=>o.innerHTML=icon(o.dataset.icon))
 function toast(t){clearTimeout(timer);$('#toast').hidden=false;$('#toast').textContent=t;timer=setTimeout(()=>$('#toast').hidden=true,2400)}
 function hide(){tip.hidden=true;tipbtn=null}
-function close(resume=true){if(modal.hidden)return;modal.hidden=true;cleanup?.();cleanup=null;modal.innerHTML='';page='';hide();if(resume&&game)game.pause(false)}
+function close(resume=true){if(modal.hidden)return;modal.hidden=true;showcase?.sync?.();cleanup?.();cleanup=null;modal.innerHTML='';page='';hide();if(resume&&game)game.pause(false)}
 function dialog(id,title,body,slim=false,actions='',canClose=true){
  hide();cleanup?.();cleanup=null;page=id;modal.innerHTML=`<section role="dialog" aria-modal="true" aria-label="${title}" class="popup ${slim?'slim':''}"><header><h2>${title}</h2>${canClose?'<button class="round close" aria-label="Close">'+icon('close')+'</button>':''}</header><main>${body}</main>${actions?'<div class="actions">'+actions+'</div>':''}</section>`
- modal.hidden=false;game?.pause(true);$('.close')?.addEventListener('click',()=>close())
+ modal.hidden=false;showcase?.sync?.();game?.pause(true);$('.close')?.addEventListener('click',()=>close())
 }
 modal.onclick=e=>{if(e.target===modal&&page!=='result')close()}
 function show(el){
@@ -28,7 +29,7 @@ function show(el){
  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,a.x+(a.width-w)/2))+'px'
  tip.style.top=(a.y>h+22?a.y-h-16:Math.min(innerHeight-h-6,a.bottom+16))+'px'
 }
-const setSound=()=>$('#volume').innerHTML=icon(prefs.on?'sound':'silent')
+const setSound=()=>{ $('#volume').innerHTML=icon(prefs.on?'sound':'silent');showcase?.sound?.() }
 setSound()
 document.addEventListener('pointerdown',e=>{unlock();if(!e.target.closest('[data-desc]'))hide();if(e.target.closest('button')&&!e.target.closest('#hud'))sound('tap')},true)
 document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-desc]');if(t&&!matchMedia('(pointer:coarse)').matches)show(t)})
@@ -71,17 +72,25 @@ async function view(){
  $('#menu').classList.toggle('live',three)
  $('#model').setAttribute('aria-pressed',three);$('#splash').setAttribute('aria-pressed',!three)
  $('#replay').hidden=!three
- $('#ferry').hidden=current!=='Smudge'
  if(!three||home)return
- const token=revision
+ const token=revision, el=$('#theatre'), name=current
+ const stage=name==='Smudge' ? entrance(el,prefs,modal) : null
+ showcase=stage
  try{
   const {inspect}=await import('./viewer.js')
-  if(current==='Smudge'){
-   const {prepareSmudge}=await import('./smudge.js')
-   if(!await prepareSmudge()&&token===revision)toast('Showing the lightweight model. Select 3D Model to retry.')
-  }
-  if(token===revision)showcase=inspect($('#theatre'),current)
- }catch(e){console.error(e);three=false;view();toast('Model unavailable. Showing artwork.')}
+  if(token!==revision)return
+  if(!stage){showcase=inspect(el,name);return}
+  const {prepareSmudge}=await import('./smudge.js')
+  const ready=await prepareSmudge()
+  if(token!==revision)return
+  if(!ready)toast('Using a simpler model for rotation. Select 3D Model to retry.')
+  stage.attach(options=>inspect(el,name,options))
+ }catch(e){
+  if(token!==revision)return
+  console.error(e)
+  if(stage){toast('Rotation is unavailable. Select 3D Model to retry.');return}
+  three=false;view();toast('Model unavailable. Showing artwork.')
+ }
 }
 function landing(){home=true;hide();clearStage();$('#menu').className='home'}
 function preview(n=current){
@@ -89,15 +98,6 @@ function preview(n=current){
 }
 $('#splash').onclick=()=>{three=false;view()}
 $('#model').onclick=()=>{three=true;view()}
-$('#ferry').onclick=()=>{
- if(current!=='Smudge'||game)return
- dialog('film','Smudge · Last Ferry','<video aria-label="Smudge paints a koi on the bridge at dusk" controls playsinline src="models/last-ferry.mp4"></video>')
- const film=modal.querySelector('video')
- film.muted=!prefs.on
- film.volume=prefs.sfx/100
- film.play().catch(()=>{})
- cleanup=()=>{film.pause();film.removeAttribute('src');film.load()}
-}
 $('#replay').onclick=()=>showcase?.replay()
 $('#brand').onclick=landing
 

@@ -8,7 +8,7 @@ import {raster} from '../dist/js/raster.js'
 let reads=0
 const load=async()=>{
   reads++
-  return new Response(await readFile(new URL('../dist/models/smudge-v9.bin', import.meta.url)))
+  return new Response(await readFile(new URL('../dist/models/smudge-v10.bin', import.meta.url)))
 }
 assert.deepEqual(await Promise.all([prepareSmudge(load),prepareSmudge(load)]),[true,true])
 assert.equal(reads,1)
@@ -18,7 +18,7 @@ for(const [world,team,bot] of [[hero,0,false],[ally,0,true],[enemy,1,true]]){
   assert.equal(unit.team,team)
   assert.equal(unit.bot,bot)
   const actor=battleActor(unit)
-  const mesh=actor.root.getObjectByName('Smudge V9')
+  const mesh=actor.root.getObjectByName('Smudge V10')
   assert(mesh)
   const clips=new Set(),skills=new Set()
   for(let i=0;i<360;i++){

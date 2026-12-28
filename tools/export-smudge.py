@@ -1,4 +1,4 @@
-"""Bake Smudge V9 for the common WebGL and CPU game renderer. Blender 4.3."""
+"""Bake Smudge V10 for the common WebGL and CPU game renderer. Blender 4.3."""
 import bpy as b
 from mathutils.kdtree import KDTree
 from pathlib import Path
@@ -18,7 +18,8 @@ for o in items:
     if o.name.startswith(('Ferry knots','River collar')):target=n
     if o.name.startswith('Ink •'):target=1650
     if o.name.startswith('Tide •'):target=1040
-    if o.name.startswith('Articulated'):target=830
+    if o.name.startswith('Articulated'):target=1320
+    if o.name.startswith(('ArmL.Cloth','ArmR.Cloth')):target=690
     if o.name.startswith('Mesh_') and o.name[5:].isdigit() and int(o.name[5:]) in range(309,325):target=54
     if o.active_material.name in ['Material_70','Material_71','Material_72']:target=min(54,target)
     if n>target:
@@ -123,14 +124,14 @@ for name,length in [('Idle',96),('Walk',30),('Run',18),('Attack',32)]:
 # Packed blocks. All positions in Blender metres and all colours in linear RGB.
 w=np.rint(np.array(weights)*255).astype('i')
 w[:,0]+=255-w.sum(axis=1)
-meta=dict(version=9,vertices=base,indices=sum(t.size for t in tri),bones=len(bones),morphs=sum(map(len,mv)),signals=len(refs),clips=clips,head=index['Head'],fps=24)
+meta=dict(version=10,vertices=base,indices=sum(t.size for t in tri),bones=len(bones),morphs=sum(map(len,mv)),signals=len(refs),clips=clips,head=index['Head'],fps=24)
 header=json.dumps(meta).encode()
-out=Path(__file__).resolve().parents[1]/'dist/models/smudge-v9.bin'
+out=Path(__file__).resolve().parents[1]/'dist/models/smudge-v10.bin'
 out.parent.mkdir(exist_ok=True,parents=True)
 with out.open('wb') as file:
     file.write(struct.pack('<I',len(header)))
     file.write(header)
-    for a in [q(np.vstack(vertices),12000),np.rint(np.vstack(normals)*127).astype('i1'),np.rint(np.sqrt(np.clip(np.vstack(colors),0,1))*255).astype('u1'),np.array(ids,'u1'),w.astype('u1'),np.vstack(tri).astype('<u2'),np.vstack(morph).astype('<u2'),q(np.vstack(mv),500000),q(np.array(poses),6000),q(np.array(signals),12000)]:
+    for a in [q(np.vstack(vertices),12000),np.rint(np.vstack(normals)*127).astype('i1'),np.rint(np.sqrt(np.clip(np.vstack(colors),0,1))*255).astype('u1'),np.array(ids,'u1'),w.astype('u1'),np.vstack(tri).astype('<u2'),np.vstack(morph).astype('<u2'),q(np.vstack(mv),220000),q(np.array(poses),6000),q(np.array(signals),12000)]:
         if file.tell()%2:file.write(b'\0')
         file.write(a.tobytes())
 print(meta,out.stat().st_size,'max transform',np.max(np.abs(poses)))

@@ -211,7 +211,7 @@ export function inspect(el,name,options={}){
  function reset(){
   zoomTo(1);velocity=0;rotation=show.facing;tilt=0
  }
- zoomBtn.onclick=()=>{zoomTo(target>1.2?1:2.21)}
+ zoomBtn.onclick=()=>{options.interact?.();zoomTo(target>1.2?1:2.21)}
  updateIcon(false)
  el.append(canvas,hint);document.querySelector('#tools')?.append(zoomBtn)
  const resize=()=>{
@@ -228,6 +228,7 @@ export function inspect(el,name,options={}){
  }
  canvas.onpointerdown=e=>{
   if(pointers.size>=2||e.button!==0)return
+  options.interact?.()
   if(!pointers.size)drag=false
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,d:0,stamp:e.timeStamp})
@@ -256,8 +257,9 @@ export function inspect(el,name,options={}){
  }
  canvas.onpointerup=e=>release(e,true)
  canvas.onpointercancel=canvas.onlostpointercapture=e=>release(e)
- canvas.onwheel=e=>{e.preventDefault();zoomTo(target*exp(-.00167*max(-200,min(200,e.deltaY*(e.deltaMode?17:1)))))}
+ canvas.onwheel=e=>{e.preventDefault();options.interact?.();zoomTo(target*exp(-.00167*max(-200,min(200,e.deltaY*(e.deltaMode?17:1)))))}
  canvas.onkeydown=e=>{
+  if([' ','Enter','ArrowRight','ArrowLeft','ArrowUp','ArrowDown','+','=','-','_','Home'].includes(e.key))options.interact?.()
   switch(e.key){
    case ' ':case 'Enter':if(!e.repeat)cast();break
    case 'ArrowRight':rotation+=.25;break
@@ -274,15 +276,17 @@ export function inspect(el,name,options={}){
  function frame(now){
   raf=requestAnimationFrame(frame)
   let dt=min(.11,max(0,(now-last)*.001));last=now
-  if(document.hidden||!el.isConnected||document.querySelector('#modal')?.hidden===false)return
+  if(options.suspended?.()||document.hidden||!el.isConnected||document.querySelector('#modal')?.hidden===false)return
   time+=dt;action+=dt
   if(!pointers.size){velocity*=exp(-9.2*dt);rotation+=velocity*dt}
   zoom+=(target-zoom)*(1-exp(-12*dt))
   if(!played&&time*show.rate>1.43){played=true;sound('e',name)}
   show.paint(c,canvas.width,canvas.height,time,rotation,action,zoom,tilt,pointers.size>0)
  }
- replay();raf=requestAnimationFrame(frame)
- return {replay,dispose(){
+ function settle(){time=3;played=true;action=3;zoom=1;reset()}
+ if(!options.suspended?.())replay()
+ raf=requestAnimationFrame(frame)
+ return {replay,settle,dispose(){
   cancelAnimationFrame(raf);obs.disconnect();show.dispose();pointers.clear()
   zoomBtn.remove();canvas.remove();hint.remove()
  }}

@@ -117,6 +117,19 @@ footer{bottom:1dvh}#profile{top:43%;width:41vw}#profile p{font-size:3vh;margin:1
 #theatre canvas{top:15%;height:65%}
 }
 
-#modal video{display:block;background:#030e20;width:100%;max-height:calc(88dvh - 110px);aspect-ratio:54/25;object-fit:contain}
-#switch #ferry{color:#ffd892}
-@media(orientation:portrait) and (max-width:400px){#tools:has(#ferry:not([hidden])){right:2%;gap:3px}#switch #ferry{padding-inline:.35em}}
+/* Keep the entire vertical camera gate between the header and the roster.
+   The artist's face stays at the same horizontal anchor on wide displays. */
+#theatre.river:before{background:linear-gradient(180deg,#071328,#0d3550 34%,#0b1629 74%,#041124);animation:none}
+#theatre.river video{
+ position:absolute;pointer-events:none;left:63%;top:44%;transform:translate(-63%,-50%);
+ width:151.2dvh;height:70dvh;max-width:none;object-fit:contain;
+ mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 93%,transparent),linear-gradient(to right,transparent,#000 12%,#000 89%,transparent);
+ mask-composite:intersect
+}
+#theatre.river:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#031023fa,#031023ce 25%,#03102300 49%)}
+#theatre.river canvas{opacity:0;z-index:1}
+#theatre.river small{bottom:19%;text-shadow:0 1px 3px #001;z-index:1}
+@media(max-aspect-ratio:1/1){
+ #theatre.river video{width:75.6dvh;height:35dvh;top:32%;left:50%;transform:translate(-59%,-50%)}
+ #theatre.river:after{background:linear-gradient(transparent 43%,#041122 52%)}
+}

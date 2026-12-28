@@ -18,7 +18,7 @@ Run `python restore.py` once after cloning. It joins numbered parts for the Blen
 
 ## Project files
 
-- [Smudge in battle](tools/Smudge.md) — V9 runtime model, animation mapping, export and tests. Select Smudge and choose Film to play Last Ferry.
+- [Smudge V10 · Last Ferry](models/Smudge/v10/) — [watch the sequence](dist/models/last-ferry-v10.mp4) · [gameplay rig and tests](tools/Smudge.md). Choose Smudge and select **3D Model** for the Blender entrance. Drag to rotate the playable model.
 
 - [Smudge V9 · Last Ferry](models/Smudge/v9/) — [watch the film](models/Smudge/v9/Last_Ferry.mp4) · [portrait](models/Smudge/v9/Glance.jpg) · [the painted koi](models/Smudge/v9/Last_Ferry.jpg)
 - [Smudge V8](models/Smudge/v8/) — [landscape preview](models/Smudge/v8/Smudge_V8.mp4), [motion reel](models/Smudge/v8/Motion.mp4) and reusable Blender character.

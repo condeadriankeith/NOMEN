@@ -1,8 +1,8 @@
-// Smudge V9. The GPU and software renderers consume identical deformed vertices.
+// Smudge V10. The GPU and software renderers consume identical deformed vertices.
 import {Group, Mesh, MeshLambertMaterial, BufferGeometry, BufferAttribute, DoubleSide, DynamicDrawUsage} from 'three'
 
 let model, pending
-const url = new URL('../models/smudge-v9.bin', import.meta.url)
+const url = new URL('../models/smudge-v10.bin', import.meta.url)
 export async function prepareSmudge(read = () => fetch(url)) {
   if (model) return true
   if (!pending) pending = (async () => {
@@ -12,7 +12,7 @@ export async function prepareSmudge(read = () => fetch(url)) {
       model = decode(await res.arrayBuffer())
       return true
     } catch (e) {
-      console.warn('Using the procedural painter until V9 is available', e)
+      console.warn('Using the procedural painter until V10 is available', e)
       return false
     }
   })()
@@ -38,10 +38,10 @@ function decode(buf) {
     color:Float32Array.from(take(Uint8Array,n*3), c => (c/255)**2),
     joints:take(Uint8Array,n*4), weights:take(Uint8Array,n*4,255),
     triangles:take(Uint16Array,h.indices), targets:take(Uint16Array,2*morphs),
-    deltas:take(Int16Array,3*morphs,500000),
+    deltas:take(Int16Array,3*morphs,220000),
     poses:take(Int16Array,count*bones*12,6000), values:take(Int16Array,count*signals,12000)
   }
-  if (offset!==buf.byteLength || h.version!==9 || count!==176) throw Error('Invalid Smudge asset')
+  if (offset!==buf.byteLength || h.version!==10 || count!==176) throw Error('Invalid Smudge asset')
   return data
 }
 
@@ -92,7 +92,7 @@ export function smudgeActor(unit, shadow) {
   const mesh=new Mesh(geometry,palette), head=new Group()
   mesh.frustumCulled=false
   head.name='head'
-  mesh.name='Smudge V9'
+  mesh.name='Smudge V10'
   root.add(mesh,head,shadow)
   const pos=new Float32Array(m.bind.length), norm=new Float32Array(pos.length), xyz=new Float32Array(pos.length)
   geometry.setIndex(new BufferAttribute(m.triangles,1))
@@ -101,7 +101,7 @@ export function smudgeActor(unit, shadow) {
   geometry.setAttribute('normal',new BufferAttribute(norm,3).setUsage(DynamicDrawUsage))
   const mats=new Float32Array(m.bones*12), face=new Float32Array(m.signals)
   const previous=mats.slice(), expressions=face.slice()
-  let last='',fade=0,phase=0,lastX=unit.x,lastZ=unit.z,lastTime
+  let cadence=1, last='',fade=0,phase=0,lastX=unit.x,lastZ=unit.z,lastTime
   function update(u,dt,time) {
     const t=Math.max(0,u.animT||0), a=u.anim, preview=u.id<0
     const speed=dt>0 ? Math.hypot(u.x-lastX,u.z-lastZ)/dt : 0
@@ -129,11 +129,19 @@ export function smudgeActor(unit, shadow) {
     }
     fade=Math.max(0,fade-dt)
     if(clip!=='Attack'){
-      phase=(phase+dt*m.fps/n*(a==='e'?1.23:1))%1
+      // Vary the time between gestures without shifting the fingers out of
+      // phase with the shaft. Match cadence to travelled distance in combat.
+      const tempo=clip==='Idle'
+        ? 1+.095*Math.sin(time*1.47)+.06*Math.sin(time*.67)
+        : a==='e'?1.23:preview||!u.speed?1:Math.max(.75,Math.min(1.23,
+          speed/u.speed/(clip==='Run'?1:.51)))
+      cadence+=(tempo-cadence)*(1-Math.exp(-12*dt))
+      phase=(phase+dt*m.fps/n*cadence)%1
       progress=phase*n
     }
     const frame=Math.floor(progress), next=(frame+1)%n
-    const blend=clamp(fade/(clip==='Attack'?.054:.092))
+    const f=clamp(fade/(clip==='Attack'?.054:.092))
+    const blend=f*f*(3-2*f)
     sample(mats,m.poses,start+frame,start+next,progress-frame,previous,blend)
     sample(face,m.values,start+frame,start+next,progress-frame,expressions,blend)
     deform(m,mats,face,xyz,pos,norm)
