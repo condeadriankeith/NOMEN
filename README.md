@@ -2,6 +2,8 @@
 
 A three-lane 5v5 fantasy MOBA prototype set in Orra. Play one hero with four AI allies against five AI opponents.
 
+[Agent quick start](AGENTS.md) · [Task map](docs/agent-map.md) · [Graphify lookups](#look-up-code-with-graphify)
+
 ## Run locally
 
 From this directory, start a static server with Python 3.
@@ -43,13 +45,36 @@ Reference images are for visual research. Their respective creators retain their
 
 ## Look up code with Graphify
 
-Install [uv](https://docs.astral.sh/uv/) and run these commands at the repository root. The first run downloads the pinned Graphify package. Extraction uses local code parsing. The generated indexes stay in the ignored graphify-out directory, outside the deployed site.
+Start with the smallest query that answers your question. These two commands work offline with Python 3.9+ on a fresh checkout. On Windows you can use `py` instead of `python`.
 
 ```sh
-python tools/local-graph.py
-python tools/local-graph.py game path createActor deform
+python tools/local-graph.py focus "Smudge skill VFX"
+python tools/local-graph.py hero "Pip & Gulp" --ability Q
+```
+
+`focus` ranks [task map](docs/agent-map.md) rows by keyword and resolves symbols against the current files. `hero` extracts one BOOK entry and locates its gameplay code, stats and effect references. Omit `--ability` for the short list or choose P, A, Q, E or R for the tooltip. Check actual mechanics in the returned source.
+
+### Trace a dependency
+
+Install [uv](https://docs.astral.sh/uv/) for the first index build. The helper runs a pinned Graphify package in isolation. It uses local code parsing, needs no model API key and keeps its output under ignored `graphify-out/`. No Blender restore or npm install is required to use these lookups.
+
+```sh
+python tools/local-graph.py game find strokes
 python tools/local-graph.py game explain pigment_strokes
+python tools/local-graph.py game path createActor deform
+python tools/local-graph.py lab explain instrument
 python tools/local-graph.py art explain models_smudge_v11_refine_solve
 ```
 
-Rerun the first command after a pull or source change. Use the game map for files relative to dist/js and the art map for repository scripts, tests and Blender generators. The separate game pass is important because Graphify normally treats dist as compiled output. Start with a path or a single symbol and read only the referenced source files. This code-only pass excludes the character meshes, films and production documents.
+| Scope | Contents |
+| --- | --- |
+| game | Hand-written browser code in dist/js |
+| lab | Standalone signature studies in dist/vfx-lab |
+| art | Repository scripts, Blender generators, tests and tooling outside dist |
+
+Graphify normally skips dist, so the game and lab get explicit passes. Each graph stays within its scope. Use the task map for connections across scopes. Arrows in an explanation show the recorded edge direction. A path may include containment or imports as well as calls. Check the code before inferring runtime behavior.
+
+- Use `find SYMBOL` without a scope to search all three indexes. Reuse a returned ID for an ambiguous name.
+- Replies default to 1,100 characters. Append `--chars 500` for a smaller answer or `--full` for uncapped results and native Graphify explanations. Token counts vary by model.
+- A graph query rebuilds missing or changed scopes automatically, including local edits. `status` checks freshness without installing anything. Run `python tools/local-graph.py` to warm all three or `python tools/local-graph.py build --scope game --force` for a clean game rebuild.
+- Run `python test/local-graph.py` to check the task map, hero coverage, output limits and cache invalidation. Keep task rows in the existing three-column format. Use a root-relative file path and optional `#symbol` in the middle column.

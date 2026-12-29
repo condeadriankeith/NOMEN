@@ -5,3 +5,5 @@ dist/assets/
 **/build/
 **/*.part*
 graphify-out/
+# Large mesh literals have no callable symbols. Inspect the source explicitly if needed.
+maquettes.js
